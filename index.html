@@ -218,7 +218,7 @@ tick();setInterval(tick,1000);
 
 const zs=[.9,1,1.12,1.25,1.4];let zi=1;
 try{const v=+localStorage.getItem('sk-kids-fs');if(zs[v])zi=v}catch(e){}
-const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const nz=zi>1?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);try{localStorage.setItem('sk-kids-fs',zi)}catch(e){}};
+const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zi>1?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);try{localStorage.setItem('sk-kids-fs',zi)}catch(e){}};
 setZ();
 $('fsUp').addEventListener('click',()=>{if(zi<zs.length-1){zi++;setZ()}});
 $('fsDown').addEventListener('click',()=>{if(zi>0){zi--;setZ()}});
