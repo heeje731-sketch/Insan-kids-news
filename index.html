@@ -128,6 +128,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 @keyframes updFlip{0%,40%{transform:rotateX(0)}50%,90%{transform:rotateX(180deg)}100%{transform:rotateX(360deg)}}
 .nw{white-space:nowrap}
 .verse-l{line-height:1.75;margin:6px 0 8px!important}
+
+/* 오른쪽 위 버튼 4개를 같은 크기·모양으로 통일 */
+.right{display:grid!important;grid-template-columns:repeat(2,60px);gap:6px;align-items:center}
+.right .fs,.right .toprow{display:contents}
+.right button{width:60px!important;height:42px!important;min-height:0!important;border-radius:21px!important;border:0!important;background:var(--card)!important;color:var(--ink)!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important;font-family:Jua,sans-serif!important;padding:0!important;display:grid;place-items:center}
+.fs button{font-size:18px!important}.fs button:first-child{font-size:15px!important}
+.addhome{font-size:12.5px!important;line-height:1.15!important}
+.theme{position:relative}
+.theme .knob{top:5px!important;left:5px!important;width:32px!important;height:32px!important;background:light-dark(#f7f2ea,#3a362d)!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+.theme[aria-checked=true]{background:#2b4c7e!important}
+.theme[aria-checked=true] .knob{left:23px!important;background:#1d3a66!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
