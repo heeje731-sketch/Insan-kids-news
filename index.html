@@ -69,7 +69,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:20px;padding:5px;margin-bottom:12px}
 .tabs button{border:0;border-radius:16px;background:none;min-height:44px;font-family:Jua,sans-serif;font-size:16px;color:var(--sub)}
 .tabs button[aria-selected=true]{background:#141414;color:#fff}
-.pane h3{margin:4px 0 8px;font-size:18px}
+.pane h3{margin:14px 0 8px;font-size:18px}
+.btabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.btabs button{border:2px solid var(--y);border-radius:16px;background:var(--card);min-height:48px;font-family:Jua,sans-serif;font-size:16px;padding:4px}
+.btabs button[aria-selected=true]{background:var(--y);border-color:#141414}
 .pane ol{margin:0;padding:0;list-style:none;counter-reset:s}
 .pane li{counter-increment:s;position:relative;background:var(--card);border-radius:18px;padding:14px 14px 14px 56px;margin-bottom:8px;font-size:16px;line-height:1.6}
 .pane li::before{content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-family:Jua,sans-serif;font-size:16px}
@@ -131,13 +134,33 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
     </div>
 
     <div class="pane" id="pGal">
-      <h3>카카오톡에서 열었을 때</h3>
+      <h3>① 카카오톡에서 다른 브라우저로 열기</h3>
       <ol>
         <li><b>카톡 화면 오른쪽 위</b>의 점 세 개 <span class="k">⋮</span>를 눌러요.<small>안 보이면 화면 아래쪽을 확인해 보세요.</small></li>
-        <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small>크롬 또는 삼성 인터넷 중 하나를 고르라고 나오면 아무거나 골라도 돼요.</small></li>
-        <li><b>크롬</b>으로 열렸다면<br>화면 <b>아래쪽 오른쪽</b>의 점 세 개 <span class="k">⋮</span>를 눌러요. (아래 빨간 동그라미)<img class="shot" src="/chrome-menu.jpg" alt="크롬 아래쪽 도구 모음 오른쪽 끝 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="101">메뉴를 <b>아래로 내려서</b> <span class="k">설치 및 바로가기 만들기</span>를 눌러요.<img class="shot" src="/chrome-install.jpg" alt="크롬 메뉴의 설치 및 바로가기 만들기 항목에 빨간 표시" width="720" height="416">이어서 나오는 창에서 <span class="k">설치</span>를 눌러요.<small>⋮가 아래쪽에 없으면 화면 오른쪽 위에 있어요. 메뉴 이름이 "홈 화면에 추가"나 "앱 설치"로 나와도 같은 거예요.</small></li>
-        <li><b>삼성 인터넷</b>으로 열렸다면<br>아래쪽 <span class="k">≡</span> 메뉴 → <span class="k">현재 페이지 추가</span> → <span class="k">홈 화면</span>을 눌러요.</li>
-        <li><b>네이버 웨일</b>로 열렸다면<br>아래쪽 주소창 <b>왼쪽</b>의 점 세 개 <span class="k">⋯</span>를 눌러요. (아래 빨간 동그라미)<img class="shot" src="/whale-menu.jpg" alt="웨일 브라우저 아래쪽 주소창 왼쪽의 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="180">아래에서 올라온 메뉴 맨 위의 <span class="k">홈화면에 추가</span>를 누르고, <span class="k">추가</span>를 눌러요.<img class="shot" src="/whale-add.jpg" alt="웨일 메뉴 맨 위 홈화면에 추가 항목에 빨간 표시" width="720" height="214"></li>
+        <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small>크롬, 삼성 인터넷, 웨일 중 하나로 열려요.</small></li>
+      </ol>
+      <h3>② 열린 브라우저를 눌러 보세요</h3>
+      <div class="btabs" role="tablist" aria-label="브라우저 고르기">
+        <button role="tab" data-b="chrome" aria-selected="true">크롬</button>
+        <button role="tab" data-b="samsung" aria-selected="false">삼성 인터넷</button>
+        <button role="tab" data-b="whale" aria-selected="false">웨일</button>
+      </div>
+      <ol class="bpane" id="b-chrome">
+        <li>화면 <b>아래쪽 오른쪽</b>의 점 세 개 <span class="k">⋮</span>를 눌러요.<img class="shot" src="/chrome-menu.jpg" alt="크롬 아래쪽 도구 모음 오른쪽 끝 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="101"><small>아래쪽에 없으면 화면 오른쪽 위에 있어요.</small></li>
+        <li>메뉴를 <b>아래로 내려서</b> <span class="k">설치 및 바로가기 만들기</span>를 눌러요.<img class="shot" src="/chrome-install.jpg" alt="크롬 메뉴의 설치 및 바로가기 만들기 항목에 빨간 표시" width="720" height="416"><small>"홈 화면에 추가"나 "앱 설치"로 나와도 같은 거예요.</small></li>
+        <li>이어서 나오는 창에서 <span class="k">설치</span>를 눌러요.</li>
+        <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
+      </ol>
+      <ol class="bpane" id="b-samsung" hidden>
+        <li>화면 <b>아래쪽 오른쪽</b>의 <span class="k">≡</span> 메뉴를 눌러요.</li>
+        <li><span class="k">현재 페이지 추가</span>를 눌러요.<small>안 보이면 메뉴를 옆으로 넘기거나 아래로 내려 보세요.</small></li>
+        <li><span class="k">홈 화면</span>을 고르고 <span class="k">추가</span>를 눌러요.</li>
+        <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
+      </ol>
+      <ol class="bpane" id="b-whale" hidden>
+        <li>아래쪽 주소창 <b>왼쪽</b>의 점 세 개 <span class="k">⋯</span>를 눌러요.<img class="shot" src="/whale-menu.jpg" alt="웨일 브라우저 아래쪽 주소창 왼쪽의 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="180"></li>
+        <li>아래에서 올라온 메뉴 맨 위의 <span class="k">홈화면에 추가</span>를 눌러요.<img class="shot" src="/whale-add.jpg" alt="웨일 메뉴 맨 위 홈화면에 추가 항목에 빨간 표시" width="720" height="214"></li>
+        <li><span class="k">추가</span>를 눌러요.</li>
         <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
       </ol>
     </div>
@@ -198,6 +221,10 @@ const tab=g=>{$('tGal').setAttribute('aria-selected',g);$('tIos').setAttribute('
 $('tGal').addEventListener('click',()=>tab(true));
 $('tIos').addEventListener('click',()=>tab(false));
 tab(!ios);
+const bt=[...document.querySelectorAll('.btabs button')];
+const pickB=b=>bt.forEach(x=>{const on=x.dataset.b===b;x.setAttribute('aria-selected',on);$('b-'+x.dataset.b).hidden=!on});
+bt.forEach(x=>x.addEventListener('click',()=>pickB(x.dataset.b)));
+pickB(/SamsungBrowser/i.test(ua)?'samsung':/Whale/i.test(ua)?'whale':'chrome');
 const open=()=>{$('sheet').hidden=false;document.body.style.overflow='hidden';$('shClose').focus()};
 const close=()=>{$('sheet').hidden=true;document.body.style.overflow='';$('addHome').focus()};
 if(!standalone)$('addHome').hidden=false;
