@@ -88,6 +88,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .pane li::before{content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-family:Jua,sans-serif;font-size:16px}
 .pane li small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
 .shot{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0;border:1px solid rgba(0,0,0,.08)}
+.shot.sm{width:auto;max-width:min(100%,250px);margin:10px 0;border-radius:10px}
 .k{display:inline-block;background:var(--y);border-radius:8px;padding:0 7px;font-family:Jua,sans-serif;white-space:nowrap}
 .tip{margin:10px 0 0;background:var(--p);border-radius:16px;padding:12px 14px;font-size:14.5px}
 
@@ -156,8 +157,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
         <button role="tab" data-b="whale" aria-selected="false">웨일</button>
       </div>
       <ol class="bpane" id="b-chrome">
-        <li>화면 <b>아래쪽 오른쪽</b>의 점 세 개 <span class="k">⋮</span>를 눌러요.<img class="shot" src="/chrome-menu.jpg" alt="크롬 아래쪽 도구 모음 오른쪽 끝 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="101"><small>아래쪽에 없으면 화면 오른쪽 위에 있어요.</small></li>
-        <li>메뉴를 <b>아래로 내려서</b> <span class="k">설치 및 바로가기 만들기</span>를 눌러요.<img class="shot" src="/chrome-install.jpg" alt="크롬 메뉴의 설치 및 바로가기 만들기 항목에 빨간 표시" width="720" height="416"><small>"홈 화면에 추가"나 "앱 설치"로 나와도 같은 거예요.</small></li>
+        <li>화면 <b>아래쪽 오른쪽</b>의 점 세 개 <span class="k">⋮</span>를 눌러요.<img class="shot" src="/chrome-menu.jpg?v=3" alt="크롬 아래쪽 도구 모음 오른쪽 끝 점 세 개 버튼에 빨간 동그라미 표시" width="720" height="102"><small>아래쪽에 없으면 화면 오른쪽 위에 있어요.</small></li>
+        <li>메뉴를 <b>아래로 내려서</b> <span class="k">설치 및 바로가기 만들기</span>를 눌러요.<img class="shot" src="/chrome-install.jpg?v=3" alt="크롬 메뉴의 설치 및 바로가기 만들기 항목에 빨간 표시" width="720" height="267"><small>"홈 화면에 추가"나 "앱 설치"로 나와도 같은 거예요.</small></li>
         <li>이어서 나오는 창에서 <span class="k">설치</span>를 눌러요.</li>
         <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
       </ol>
