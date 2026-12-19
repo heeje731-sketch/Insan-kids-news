@@ -262,7 +262,7 @@ mq.addEventListener?.('change',applyT);
 if(diff>=0&&diff<7&&(wd===6||wd===0)){u.classList.remove('off');u.setAttribute('aria-label','12월 4주 새 소식')}}}
 const zs=[1,1.12,1.25];let zi=0;
 try{const v=+localStorage.getItem('sk-kids-fs2');if(zs[v])zi=v}catch(e){}
-const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zs[zi]>1.05?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);const th1=document.querySelector('.top h1');if(th1)th1.style.zoom=zs[zi]>1.1?1.1/zs[zi]:1;try{localStorage.setItem('sk-kids-fs2',zi)}catch(e){}};
+const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zs[zi]>1.05?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);const th1=document.querySelector('.top h1');if(th1)th1.style.zoom=zs[zi]>1.1?1.1/zs[zi]:1;const rt=document.querySelector('.top .right');if(rt)rt.style.zoom=1/zs[zi];try{localStorage.setItem('sk-kids-fs2',zi)}catch(e){}};
 setZ();
 $('fsUp').addEventListener('click',()=>{if(zi<zs.length-1){zi++;setZ()}});
 $('fsDown').addEventListener('click',()=>{if(zi>0){zi--;setZ()}});
