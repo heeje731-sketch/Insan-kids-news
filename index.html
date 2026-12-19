@@ -26,6 +26,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f2ea,#17150f);--ink:light-dark(#1a1a1a,#f4efe6);--sub:light-dark(#6b6559,#b9b1a2);--card:light-dark(#fff,#24211b);--y:light-dark(#fbe29c,#4a3f1c);--b:light-dark(#a9d3fb,#1d3a57);--g:light-dark(#b6e3cc,#1d4434);--p:light-dark(#fbb8c2,#55242c);--o:light-dark(#fdd3bd,#56321f);--gr:light-dark(#e6e5ea,#2b2a30);--red:#ec5b4c;--btn:light-dark(#fff,#3a362d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
@@ -66,6 +67,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .songs a.sm{font-size:14.5px;letter-spacing:-.01em}
 .songs a span{width:34px;height:34px;border-radius:50%;background:#e8473b;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
 
+.toprow{display:flex;align-items:center;gap:8px}
+.theme{position:relative;width:58px;height:34px;border-radius:17px;border:0;background:light-dark(#e6dfd2,#3a362d);padding:0;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.theme .knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:left .2s}
+.theme[aria-checked=true]{background:#2b4c7e}
+.theme[aria-checked=true] .knob{left:27px}
 .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .addhome{border:0;border-radius:20px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:14px;padding:8px 12px;min-height:40px;white-space:nowrap}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
@@ -106,6 +112,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
  .dday .big{font-size:64px}.dday p{font-size:20px}.cd b{font-size:44px}.cd small{font-size:15px}
  .roles b{font-size:23px}.roles span{font-size:17px}
 }
+
+.addhome{background:light-dark(#141414,#f4efe6)!important;color:light-dark(#fff,#141414)!important}
+.tabs button[aria-selected=true]{background:light-dark(#141414,#f4efe6);color:light-dark(#fff,#141414)}
+.btabs button[aria-selected=true]{border-color:light-dark(#141414,#f4efe6)}
+.dday{border:1px solid light-dark(transparent,#3a362d)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -115,7 +126,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <header class="top">
   <div><h1>일산신광교회<br>아동부 소식</h1></div>
   <div class="right">
-    <div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div>
+    <div class="toprow"><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div></div>
     <button class="addhome" id="addHome" hidden>📲 홈 화면에 추가</button>
   </div>
 </header>
@@ -216,6 +227,13 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
+let th=null;try{th=localStorage.getItem('sk-kids-theme')}catch(e){}
+const isDark=()=>th?th==='dark':mq.matches;
+const applyT=()=>{if(th)root.dataset.theme=th;else delete root.dataset.theme;const d=isDark();$('themeBtn').setAttribute('aria-checked',d);$('themeBtn').querySelector('.knob').textContent=d?'🌙':'☀️';document.querySelector('meta[name=theme-color]').content=d?'#17150f':'#f7f2ea'};
+applyT();
+$('themeBtn').addEventListener('click',()=>{th=isDark()?'light':'dark';try{localStorage.setItem('sk-kids-theme',th)}catch(e){}applyT()});
+mq.addEventListener?.('change',applyT);
 const zs=[.9,1,1.12,1.25,1.4];let zi=1;
 try{const v=+localStorage.getItem('sk-kids-fs');if(zs[v])zi=v}catch(e){}
 const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zi>1?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);try{localStorage.setItem('sk-kids-fs',zi)}catch(e){}};
