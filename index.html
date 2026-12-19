@@ -73,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .theme[aria-checked=true]{background:#2b4c7e}
 .theme[aria-checked=true] .knob{left:27px}
 .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
-.addhome{border:0;border-radius:20px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:14px;padding:8px 12px;min-height:40px;white-space:nowrap}
+.addhome{border:0;border-radius:14px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:13px;line-height:1.15;padding:5px 10px;min-height:44px;white-space:nowrap}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -135,8 +135,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <header class="top">
   <div><h1>일산신광교회<br>아동부 소식<span class="upd off" id="upd" data-day="2026-12-19" aria-label="12월 4주 소식"><span class="u1">12월 4주</span><span class="u2" aria-hidden="true">UPDATED</span></span></h1></div>
   <div class="right">
-    <div class="toprow"><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div></div>
-    <button class="addhome" id="addHome" hidden>📲 홈화면 추가</button>
+    <div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div>
+    <div class="toprow"><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button class="addhome" id="addHome" hidden>홈화면<br>추가</button></div>
   </div>
 </header>
 
@@ -156,7 +156,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
   <div class="box">
-    <div class="shHead"><h2 id="shTitle">📲 홈화면 추가</h2><button class="x" id="shClose" aria-label="닫기">✕</button></div>
+    <div class="shHead"><h2 id="shTitle">홈화면 추가</h2><button class="x" id="shClose" aria-label="닫기">✕</button></div>
     <p class="lead">한 번만 해 두면<br>앱처럼 "아동부 소식" 아이콘이 생겨요.<br>누르면 바로 아동부 소식이 열려요.</p>
     <button class="quick" id="instBtn" hidden>지금 바로 홈 화면에 추가</button>
     <div class="tabs" role="tablist">
