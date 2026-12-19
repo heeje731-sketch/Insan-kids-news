@@ -56,11 +56,26 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .songs a.sm{font-size:14.5px;letter-spacing:-.01em}
 .songs a span{width:34px;height:34px;border-radius:50%;background:#e8473b;color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
 
-.install{display:none;background:var(--card);border-radius:26px;padding:18px;margin-top:20px;text-align:center}
-.install.on{display:block}
-.install b{display:block;font-size:20px;margin-bottom:6px}
-.install p{margin:0;color:var(--sub);font-size:15px}
-.install button{margin-top:12px;border:0;border-radius:24px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:18px;padding:12px 24px;min-height:48px}
+.right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.addhome{border:0;border-radius:20px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:14px;padding:8px 12px;min-height:40px;white-space:nowrap}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet[hidden]{display:none}
+.sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
+.shHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.shHead h2{margin:0;font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);font-size:18px;flex:none}
+.lead{margin:8px 0 14px;color:var(--sub);font-size:15px}
+.quick{width:100%;border:0;border-radius:20px;background:var(--red);color:#fff;font-family:Jua,sans-serif;font-size:19px;min-height:54px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border-radius:20px;padding:5px;margin-bottom:12px}
+.tabs button{border:0;border-radius:16px;background:none;min-height:44px;font-family:Jua,sans-serif;font-size:16px;color:var(--sub)}
+.tabs button[aria-selected=true]{background:#141414;color:#fff}
+.pane h3{margin:4px 0 8px;font-size:18px}
+.pane ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.pane li{counter-increment:s;position:relative;background:var(--card);border-radius:18px;padding:14px 14px 14px 56px;margin-bottom:8px;font-size:16px;line-height:1.6}
+.pane li::before{content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-family:Jua,sans-serif;font-size:16px}
+.pane li small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
+.k{display:inline-block;background:var(--y);border-radius:8px;padding:0 7px;font-family:Jua,sans-serif;white-space:nowrap}
+.tip{margin:10px 0 0;background:var(--p);border-radius:16px;padding:12px 14px;font-size:14.5px}
 
 @media (max-width:360px){
  body{font-size:15.5px}main{padding-inline:12px}
@@ -84,7 +99,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 
 <header class="top">
   <div><h1>일산신광교회<br>아동부 소식</h1></div>
-  <div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div>
+  <div class="right">
+    <div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div>
+    <button class="addhome" id="addHome" hidden>📲 홈 화면에 추가</button>
+  </div>
 </header>
 
 <div class="card dday">
@@ -99,13 +117,43 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <div class="n"><span class="no">4</span><div><p>예배 끝나고 <span class="hl">리허설</span>이 있습니다.<br>유치부가 먼저 연습해요.</p><p><span class="hl">25일 성탄예배</span>는 <span class="hl">9시 10분</span>에<br>모여요. (옷은 추후에 안내)</p><div class="songs"><p>🎵 성탄 찬양 연습</p><a class="sm" href="https://www.youtube.com/watch?v=6WZbQF72MIo" target="_blank" rel="noopener"><span>▶</span>HAPPY BIRTHDAY JESUS</a><a href="https://www.youtube.com/watch?v=xjdMbFXyTdo" target="_blank" rel="noopener"><span>▶</span>오 메리 크리스마스</a></div></div></div>
 <div class="n"><span class="no">5</span><div><p>12월 27일 2부 순서는<br><span class="hl">달란트 축제</span>입니다.</p><p>이번에는 조별로 <span class="hl">야외에 나가</span><br>달란트를 사용합니다.</p></div></div>
 
-<div class="install" id="install">
-  <b>📲 홈 화면에 추가하기</b>
-  <p id="instTxt"></p>
-  <button id="instBtn" hidden>홈 화면에 추가</button>
-</div>
-
 </main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
+  <div class="box">
+    <div class="shHead"><h2 id="shTitle">📲 홈 화면에 추가하기</h2><button class="x" id="shClose" aria-label="닫기">✕</button></div>
+    <p class="lead">한 번만 해 두면 앱처럼 노란 교회 아이콘이 생겨요.<br>누르면 바로 아동부 소식이 열려요.</p>
+    <button class="quick" id="instBtn" hidden>지금 바로 홈 화면에 추가</button>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tGal" aria-selected="true">갤럭시 (안드로이드)</button>
+      <button role="tab" id="tIos" aria-selected="false">아이폰</button>
+    </div>
+
+    <div class="pane" id="pGal">
+      <h3>카카오톡에서 열었을 때</h3>
+      <ol>
+        <li><b>카톡 화면 오른쪽 위</b>의 점 세 개 <span class="k">⋮</span>를 눌러요.<small>안 보이면 화면 아래쪽을 확인해 보세요.</small></li>
+        <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small>크롬 또는 삼성 인터넷 중 하나를 고르라고 나오면 아무거나 골라도 돼요.</small></li>
+        <li><b>크롬</b>으로 열렸다면<br>오른쪽 위 <span class="k">⋮</span> → <span class="k">홈 화면에 추가</span> → <span class="k">추가</span>를 눌러요.<small>"앱 설치"라고 나오면 그걸 눌러도 같아요.</small></li>
+        <li><b>삼성 인터넷</b>으로 열렸다면<br>아래쪽 <span class="k">≡</span> 메뉴 → <span class="k">현재 페이지 추가</span> → <span class="k">홈 화면</span>을 눌러요.</li>
+        <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
+      </ol>
+    </div>
+
+    <div class="pane" id="pIos" hidden>
+      <h3>카카오톡에서 열었을 때</h3>
+      <ol>
+        <li><b>카톡 화면 오른쪽 아래</b>의 점 세 개 <span class="k">⋯</span>를 눌러요.<small>안 보이면 화면 오른쪽 위를 확인해 보세요.</small></li>
+        <li><span class="k">Safari로 열기</span> 또는 <span class="k">다른 브라우저로 열기</span>를 눌러요.</li>
+        <li>사파리 화면 아래쪽 가운데 <b>공유 버튼</b> <span class="k">□↑</span>을 눌러요.<small>아래 메뉴가 안 보이면 화면을 살짝 위로 올려 보세요.</small></li>
+        <li>메뉴를 아래로 내려 <span class="k">홈 화면에 추가</span>를 눌러요.<small>안 보이면 맨 아래 "작업 편집"에서 추가할 수 있어요.</small></li>
+        <li>오른쪽 위 <span class="k">추가</span>를 누르면 끝이에요.</li>
+        <li>휴대폰 홈 화면에 <b>노란 교회 아이콘 "아동부 소식"</b>이 생겼는지 확인해요.</li>
+      </ol>
+    </div>
+    <p class="tip">카카오톡 안에서는 홈 화면에 추가가 안 돼요.<br>꼭 다른 브라우저로 연 다음에 해 주세요.</p>
+  </div>
+</div>
 
 <script>
 {
@@ -144,16 +192,21 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const ua=navigator.userAgent;
 const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
 const kakao=/KAKAOTALK/i.test(ua);
-if(!standalone){
-  $('install').classList.add('on');
-  if(kakao)$('instTxt').textContent=ios?'카카오톡 오른쪽 아래 ⋯ → "Safari로 열기"를 누른 다음, 공유 버튼 → "홈 화면에 추가"를 눌러 주세요.':'카카오톡 오른쪽 위 ⋮ → "다른 브라우저로 열기"를 누른 다음, 크롬 메뉴 ⋮ → "홈 화면에 추가"를 눌러 주세요.';
-  else if(ios)$('instTxt').textContent='아래쪽 공유 버튼(□↑)을 누르고 "홈 화면에 추가"를 눌러 주세요.';
-  else $('instTxt').textContent='오른쪽 위 메뉴 ⋮ → "홈 화면에 추가" 또는 "앱 설치"를 눌러 주세요.';
-}
+const tab=g=>{$('tGal').setAttribute('aria-selected',g);$('tIos').setAttribute('aria-selected',!g);$('pGal').hidden=!g;$('pIos').hidden=g};
+$('tGal').addEventListener('click',()=>tab(true));
+$('tIos').addEventListener('click',()=>tab(false));
+tab(!ios);
+const open=()=>{$('sheet').hidden=false;document.body.style.overflow='hidden';$('shClose').focus()};
+const close=()=>{$('sheet').hidden=true;document.body.style.overflow='';$('addHome').focus()};
+if(!standalone)$('addHome').hidden=false;
+$('addHome').addEventListener('click',open);
+$('shClose').addEventListener('click',close);
+$('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
 let dp=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('instBtn').hidden=false;$('instTxt').textContent='아래 버튼을 누르면 앱처럼 아이콘이 생겨요.'});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!kakao)$('instBtn').hidden=false});
 $('instBtn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('instBtn').hidden=true});
-addEventListener('appinstalled',()=>$('install').classList.remove('on'));
+addEventListener('appinstalled',()=>{$('addHome').hidden=true;close()});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 }
