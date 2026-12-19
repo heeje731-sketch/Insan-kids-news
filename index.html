@@ -119,6 +119,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .dday{border:1px solid light-dark(transparent,#3a362d)}
 .upd{display:inline-block;vertical-align:middle;margin-left:8px;position:relative;overflow:hidden;background:var(--red);color:#fff;font-family:Jua,sans-serif;font-size:.5em;line-height:1;padding:.4em .75em;border-radius:999px;white-space:nowrap;animation:updPulse 1.8s ease-in-out infinite}
 .upd::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:updShine 2.4s ease-in-out infinite}
+.upd.off{background:light-dark(#d9d6d0,#3a362d);color:light-dark(#6b6559,#b9b1a2);animation:none}
+.upd.off::after{display:none}
 @keyframes updPulse{0%,100%{box-shadow:0 0 0 0 rgba(236,91,76,.55)}50%{box-shadow:0 0 0 7px rgba(236,91,76,0)}}
 @keyframes updShine{0%{left:-60%}60%,100%{left:130%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -128,7 +130,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <main>
 
 <header class="top">
-  <div><h1>일산신광교회<br>아동부 소식<span class="upd" aria-label="12월 4주 소식으로 업데이트됨">12월 4주</span></h1></div>
+  <div><h1>일산신광교회<br>아동부 소식<span class="upd off" id="upd" data-day="2026-12-19" aria-label="12월 4주 소식">12월 4주</span></h1></div>
   <div class="right">
     <div class="toprow"><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div></div>
     <button class="addhome" id="addHome" hidden>📲 홈 화면에 추가</button>
@@ -238,6 +240,7 @@ const applyT=()=>{if(th)root.dataset.theme=th;else delete root.dataset.theme;con
 applyT();
 $('themeBtn').addEventListener('click',()=>{th=isDark()?'light':'dark';try{localStorage.setItem('sk-kids-theme',th)}catch(e){}applyT()});
 mq.addEventListener?.('change',applyT);
+{const u=$('upd'),t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(u&&u.dataset.day===d){u.classList.remove('off');u.setAttribute('aria-label',u.textContent+' 새 소식')}}
 const zs=[.9,1,1.12,1.25,1.4];let zi=1;
 try{const v=+localStorage.getItem('sk-kids-fs');if(zs[v])zi=v}catch(e){}
 const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zi>1?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);try{localStorage.setItem('sk-kids-fs',zi)}catch(e){}};
