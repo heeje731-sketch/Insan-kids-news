@@ -240,7 +240,9 @@ const applyT=()=>{if(th)root.dataset.theme=th;else delete root.dataset.theme;con
 applyT();
 $('themeBtn').addEventListener('click',()=>{th=isDark()?'light':'dark';try{localStorage.setItem('sk-kids-theme',th)}catch(e){}applyT()});
 mq.addEventListener?.('change',applyT);
-{const u=$('upd'),t=new Date(),d=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');if(u&&u.dataset.day===d){u.classList.remove('off');u.setAttribute('aria-label',u.textContent+' 새 소식')}}
+{const u=$('upd');if(u){const t=new Date();t.setHours(0,0,0,0);const [y,m,dd]=u.dataset.day.split('-').map(Number);const up=new Date(y,m-1,dd);const diff=Math.round((t-up)/864e5),wd=t.getDay();
+/* 업데이트한 날부터 7일 안의 토·일요일에만 반짝 */
+if(diff>=0&&diff<7&&(wd===6||wd===0)){u.classList.remove('off');u.setAttribute('aria-label',u.textContent+' 새 소식')}}}
 const zs=[.9,1,1.12,1.25,1.4];let zi=1;
 try{const v=+localStorage.getItem('sk-kids-fs');if(zs[v])zi=v}catch(e){}
 const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zi>1?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);try{localStorage.setItem('sk-kids-fs',zi)}catch(e){}};
