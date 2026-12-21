@@ -8,9 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="일산신광교회 아동부">
 <meta property="og:title" content="일산신광교회 아동부 소식">
-<meta property="og:description" content="12월 4주 소식 · 눌러서 확인하세요">
+<meta property="og:description" content="1월 1주 소식 · 눌러서 확인하세요">
 <meta property="og:url" content="https://heeje731-sketch.github.io/Insan-kids-news/">
-<meta property="og:image" content="https://heeje731-sketch.github.io/Insan-kids-news/og.png?w=12-4">
+<meta property="og:image" content="https://heeje731-sketch.github.io/Insan-kids-news/og.png?w=1-1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -147,7 +147,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <main>
 
 <header class="top">
-  <div><h1><span class="nw">일산신광교회</span><br><span class="nw">아동부 소식</span><span class="upd off" id="upd" data-day="2026-12-19" aria-label="12월 4주 소식"><span class="ui"><span class="u1">12월 4주</span><span class="u2" aria-hidden="true">UPDATED</span></span></span></h1></div>
+  <div><h1><span class="nw">일산신광교회</span><br><span class="nw">아동부 소식</span><span class="upd off" id="upd" aria-label="1월 1주 소식"><span class="ui"><span class="u1">1월 1주</span><span class="u2" aria-hidden="true">UPDATED</span></span></span></h1></div>
   <div class="right">
     <div class="fs" role="group" aria-label="글씨 크기"><button id="fsDown" aria-label="글씨 작게">가<sub>−</sub></button><button id="fsUp" aria-label="글씨 크게">가<sup>+</sup></button></div>
     <div class="toprow"><button class="theme" id="themeBtn" role="switch" aria-checked="false" aria-label="어두운 화면으로 보기"><span class="knob" aria-hidden="true">☀️</span></button><button class="addhome" id="addHome" hidden>홈화면<br>추가</button></div>
@@ -258,9 +258,12 @@ const applyT=()=>{if(th)root.dataset.theme=th;else delete root.dataset.theme;con
 applyT();
 $('themeBtn').addEventListener('click',()=>{th=isDark()?'light':'dark';try{localStorage.setItem('sk-kids-theme',th)}catch(e){}applyT()});
 mq.addEventListener?.('change',applyT);
-{const u=$('upd');if(u){const t=new Date();t.setHours(0,0,0,0);const [y,m,dd]=u.dataset.day.split('-').map(Number);const up=new Date(y,m-1,dd);const diff=Math.round((t-up)/864e5),wd=t.getDay();
-/* 업데이트한 날부터 7일 안의 토·일요일에만 반짝 */
-if(diff>=0&&diff<7&&(wd===6||wd===0)){u.classList.remove('off');u.setAttribute('aria-label','12월 4주 새 소식')}}}
+/* 이번 소식의 주일: 금요일부터 다음 주일로 넘어감, 2027-01-03 이전엔 1월 3일 */
+window.skSunday=function(){const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));t.setHours(0,0,0,0);const wd=t.getDay();const s=new Date(t);s.setDate(t.getDate()-wd+(wd>=5?7:0));const st=new Date(2027,0,3);return s<st?st:s};
+{const u=$('upd');if(u){const su=skSunday(),lab=(su.getMonth()+1)+'월 '+Math.ceil(su.getDate()/7)+'주';u.querySelector('.u1').textContent=lab;u.setAttribute('aria-label',lab+' 소식');
+const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})),wd=t.getDay();
+/* 토·일요일에만 반짝 */
+if((wd===6||wd===0)&&t>=new Date(2027,0,2)){u.classList.remove('off');u.setAttribute('aria-label',lab+' 새 소식')}}}
 const zs=[1,1.12,1.25];let zi=0;
 try{const v=+localStorage.getItem('sk-kids-fs2');if(zs[v])zi=v}catch(e){}
 const setZ=()=>{document.querySelector('main').style.zoom=zs[zi];const sb=document.querySelector('#sheet .box');if(sb){sb.style.zoom=zs[zi];sb.style.maxHeight=(92/zs[zi])+'vh'}const nz=zs[zi]>1.05?Math.max(.62,.92/zs[zi]):1;document.querySelectorAll('.n .no').forEach(e=>e.style.zoom=nz);const th1=document.querySelector('.top h1');if(th1)th1.style.zoom=zs[zi]>1.1?1.1/zs[zi]:1;const rt=document.querySelector('.top .right');if(rt)rt.style.zoom=1/zs[zi];try{localStorage.setItem('sk-kids-fs2',zi)}catch(e){}};
@@ -317,10 +320,7 @@ function mk(list,start,first){var q=(first||[]).slice(),i=start,owe=[];
     for(var g=0;g<200;g++){var n=q.length?q.shift():list[(i++)%list.length];
       if(absent.indexOf(n)>=0||ban.indexOf(n)>=0){owe.push(n);continue}return n}
     return '';}}
-var k=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
-k.setHours(0,0,0,0);k.setDate(k.getDate()+(7-k.getDay())%7);
-var s=new Date(START+'T00:00:00');
-if(k<s)return;
+var k=skSunday(),s=new Date(START+'T00:00:00');
 var weeks=Math.round((k-s)/864e5/7),R=mk(READ,READ0),O=mk(OFF,OFF0),P=mk(PRAY,0,PRAY_FIRST),r,o,p;
 for(var w=0;w<=weeks;w++){var d=new Date(s);d.setDate(s.getDate()+7*w);var a=ABS[ymd(d)]||[];
   r=R(a,[]);o=O(a,[r]);p=P(a,[]);}
