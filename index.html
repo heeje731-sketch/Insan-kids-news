@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .addhome{border:0;border-radius:14px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:13px;line-height:1.15;padding:5px 10px;min-height:44px;white-space:nowrap}
 .mem .more{border:0;border-radius:999px;background:#f8d77a;color:#141414;font-family:Jua,sans-serif;font-size:15px;padding:7px 13px;white-space:nowrap}
-.memv{font-family:Jua,sans-serif;font-size:21px!important;line-height:1.55;margin:14px 0 6px!important;white-space:normal!important}
+.memv{font-family:Jua,sans-serif;font-size:21px!important;line-height:1.55;margin:14px 0 6px!important;white-space:pre-line!important;word-break:keep-all}
 .memr{margin:0!important;font-size:15px!important;color:#f8d77a;opacity:.9}
 .msheet .box{height:88vh;display:flex;flex-direction:column;overflow:hidden}
 .mcards{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;min-height:0;display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
@@ -87,10 +87,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .mc .b{transform:rotateY(180deg);background:#f8d77a;color:#141414}
 .mc .mm{font-family:Jua,sans-serif;font-size:44px;color:#f8d77a;line-height:1}
 .mc .ml{font-size:14px;letter-spacing:.1em;opacity:.7;margin:6px 0 22px}
-.mc .mv{font-family:Jua,sans-serif;font-size:25px;line-height:1.6;word-break:keep-all}
+.mc .mv{font-family:Jua,sans-serif;font-size:24px;line-height:1.6;word-break:keep-all;white-space:pre-line}
 .mc .mr{margin-top:18px;font-size:16px;color:#f8d77a}
 .mc.empty .mv{font-size:20px;opacity:.55}
 .mc .bt{font-family:Jua,sans-serif;font-size:52px;line-height:1.3}
+.mdots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:12px}
+.mdots button{aspect-ratio:1;max-height:46px;justify-self:center;width:100%;max-width:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-family:Jua,sans-serif;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.08);padding:0}
+.mdots button.on{background:#141414;color:#f8d77a}
 .mc .tap{position:absolute;bottom:16px;left:0;right:0;font-size:13px;opacity:.55}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
@@ -190,6 +193,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
   <div class="box">
     <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="x" id="memClose" aria-label="닫기">✕</button></div>
     <div class="mcards" id="mcards"></div>
+    <div class="mdots" id="mdots" aria-label="달 고르기"></div>
   </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
@@ -256,14 +260,19 @@ const $=i=>document.getElementById(i);
 
 /* ===== 2027 암송 말씀: v=말씀, r=장절 (비어 있으면 "준비 중") ===== */
 const MEM=[
-  {v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},
+  {v:'오직 성령의 열매는\n사랑과 희락과 화평과\n오래 참음과 자비와 양선과\n충성과 온유와 절제니\n이같은 것을 금지할\n법이 없느니라',r:'갈라디아서 5장 22-23절'},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},
   {v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''}
 ];
 const memMonth=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));return t<new Date(2027,0,1)?0:t.getMonth()};
 {const m=memMonth(),e=MEM[m];$('memLabel').textContent='📖 '+(m+1)+'월 암송';$('memV').textContent=e.v||'이번 달 암송 말씀을 준비 중이에요.';$('memR').textContent=e.r;
  const box=$('mcards');box.innerHTML=MEM.map((x,i)=>`<section class="mc${x.v?'':' empty'}" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 누르면 뒤집혀요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div><div class="tap">누르면 뒤집혀요</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div><div class="tap">누르면 말씀이 보여요</div></div></div></section>`).join('');
  box.querySelectorAll('.mc').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
- const mo=()=>{$('memSheet').hidden=false;document.body.style.overflow='hidden';box.querySelectorAll('.mc').forEach(c=>c.classList.remove('flip'));requestAnimationFrame(()=>{box.scrollTop=box.children[m].offsetTop-box.offsetTop});$('memClose').focus()};
+ const dt=$('mdots');dt.innerHTML=MEM.map((x,i)=>`<button aria-label="${i+1}월">${i+1}</button>`).join('');
+ const mark=i=>dt.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
+ const toCard=(i,sm)=>box.scrollTo({top:box.children[i].offsetTop-box.offsetTop,behavior:sm?'smooth':'auto'});
+ dt.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{toCard(i,true);mark(i)});
+ box.addEventListener('scroll',()=>{const h=box.children[0].offsetHeight+14;mark(Math.round(box.scrollTop/h))},{passive:true});
+ const mo=()=>{$('memSheet').hidden=false;document.body.style.overflow='hidden';box.querySelectorAll('.mc').forEach(c=>c.classList.remove('flip'));requestAnimationFrame(()=>{toCard(m);mark(m)});$('memClose').focus()};
  const mc=()=>{$('memSheet').hidden=true;document.body.style.overflow='';$('memMore').focus()};
  $('memMore').onclick=mo;$('memClose').onclick=mc;$('memSheet').addEventListener('click',e=>{if(e.target===$('memSheet'))mc()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('memSheet').hidden)mc()});}
