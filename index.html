@@ -94,7 +94,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .mdots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:12px}
 .mdots button{aspect-ratio:1;max-height:46px;justify-self:center;width:100%;max-width:46px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-family:Jua,sans-serif;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.08);padding:0}
 .mdots button.on{background:#141414;color:#f8d77a}
-.mc .tap{position:absolute;top:16px;right:18px;font-size:13px;opacity:.6;background:rgba(255,255,255,.12);border-radius:14px;padding:6px 11px;line-height:1.35;text-align:center}
+.mc .tap{position:absolute;top:16px;right:18px;font-size:13px;opacity:.6;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
 .mc .b .tap{background:rgba(0,0,0,.08)}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
@@ -266,7 +266,7 @@ const MEM=[
 ];
 const memMonth=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));return t<new Date(2027,0,1)?0:t.getMonth()};
 {const m=memMonth(),e=MEM[m];$('memLabel').textContent='📖 '+(m+1)+'월 암송';$('memV').textContent=e.v||'이번 달 암송 말씀을 준비 중이에요.';$('memR').textContent=e.r;
- const box=$('mcards');box.innerHTML=MEM.map((x,i)=>`<section class="mc${x.v?'':' empty'}" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 눌러서 외워 봐요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div><div class="tap">눌러서<br>암송을<br>확인해요</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div><div class="tap">눌러서 외워 봐요</div></div></div></section>`).join('');
+ const box=$('mcards');box.innerHTML=MEM.map((x,i)=>`<section class="mc${x.v?'':' empty'}" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 누르면 뒤집혀요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div><div class="tap">카드를 뒤집어요</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div><div class="tap">카드를 뒤집어요</div></div></div></section>`).join('');
  box.querySelectorAll('.mc').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  const dt=$('mdots');dt.innerHTML=MEM.map((x,i)=>`<button aria-label="${i+1}월">${i+1}</button>`).join('');
  const mark=i=>dt.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
