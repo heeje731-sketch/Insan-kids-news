@@ -75,6 +75,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .theme[aria-checked=true] .knob{left:27px}
 .right{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .addhome{border:0;border-radius:14px;background:#141414;color:#fff;font-family:Jua,sans-serif;font-size:13px;line-height:1.15;padding:5px 10px;min-height:44px;white-space:nowrap}
+.mem .more{border:0;border-radius:999px;background:#f8d77a;color:#141414;font-family:Jua,sans-serif;font-size:15px;padding:7px 13px;white-space:nowrap}
+.memv{font-family:Jua,sans-serif;font-size:21px!important;line-height:1.55;margin:14px 0 6px!important;white-space:normal!important}
+.memr{margin:0!important;font-size:15px!important;color:#f8d77a;opacity:.9}
+.msheet .box{height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.mcards{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;min-height:0}
+.mcards::-webkit-scrollbar{display:none}
+.mc{flex:0 0 100%;scroll-snap-align:center;background:#141414;color:#fff;border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-y:auto}
+.mc .mm{font-family:Jua,sans-serif;font-size:44px;color:#f8d77a;line-height:1}
+.mc .ml{font-size:14px;letter-spacing:.1em;opacity:.7;margin:6px 0 22px}
+.mc .mv{font-family:Jua,sans-serif;font-size:25px;line-height:1.6;word-break:keep-all}
+.mc .mr{margin-top:18px;font-size:16px;color:#f8d77a}
+.mc.empty .mv{font-size:20px;opacity:.55}
+.mnav{display:flex;align-items:center;justify-content:center;gap:18px;padding-top:12px}
+.mnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.mnav span{font-family:Jua,sans-serif;font-size:20px;min-width:56px;text-align:center}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -155,10 +170,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
   </div>
 </header>
 
-<div class="card dday">
-  <div class="row"><span id="ddLabel">🎄 성탄 축제 D-DAY</span><b class="big" id="ddBig">D-0</b></div>
-  <p id="ddDesc"></p>
-  <div class="cd"><div><b id="cdD">0</b><small>일</small></div><div><b id="cdH">00</b><small>시간</small></div><div><b id="cdM">00</b><small>분</small></div><div><b id="cdS">00</b><small>초</small></div></div>
+<div class="card dday mem">
+  <div class="row"><span id="memLabel">📖 1월 암송</span><button class="more" id="memMore">+ 더보기</button></div>
+  <p class="memv" id="memV"></p>
+  <p class="memr" id="memR"></p>
 </div>
 
 <div class="n"><span class="no">1</span><div class="roles"><span>성경봉독</span><b id="rRead">임지연 어린이</b><span>헌금위원</span><b id="rOff">김한그루 어린이</b><span>대표기도</span><b id="rPray">신지아 선생님</b></div></div>
@@ -169,6 +184,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 
 </main>
 
+<div class="sheet msheet" id="memSheet" role="dialog" aria-modal="true" aria-labelledby="memTitle" hidden>
+  <div class="box">
+    <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="x" id="memClose" aria-label="닫기">✕</button></div>
+    <div class="mcards" id="mcards"></div>
+    <div class="mnav"><button id="mPrev" aria-label="이전 달">◀</button><span id="mNow">1월</span><button id="mNext" aria-label="다음 달">▶</button></div>
+  </div>
+</div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
   <div class="box">
     <div class="shHead"><h2 id="shTitle">홈화면 추가</h2><button class="x" id="shClose" aria-label="닫기">✕</button></div>
@@ -231,26 +253,21 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 {
 const $=i=>document.getElementById(i);
 
-const evs=[
-  {t:new Date(2026,11,20,12,0),end:new Date(2026,11,20,15,0),m:12,d:20,w:'주일',ic:'🎄',p:'낮 12시 · 과자 1개\n드레스 코드 빨간색 · 치킨 🍗',lab:'성탄 축제'},
-  {t:new Date(2026,11,25,9,10),end:new Date(2026,11,25,12,0),m:12,d:25,w:'금',ic:'⭐',p:'9시 10분 모임 · 예배 오전 10시\n옷은 추후에 안내',lab:'성탄예배'},
-  {t:new Date(2026,11,27,12,0),end:new Date(2026,11,27,15,0),m:12,d:27,w:'주일',ic:'🎁',p:'2부 순서 · 조별로 야외에 나가 달란트 사용',lab:'달란트 축제'}
+/* ===== 2027 암송 말씀: v=말씀, r=장절 (비어 있으면 "준비 중") ===== */
+const MEM=[
+  {v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},
+  {v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''},{v:'',r:''}
 ];
-const dd=e=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(e.t.getFullYear(),e.t.getMonth(),e.t.getDate())-t)/864e5)};
-const p2=n=>String(n).padStart(2,'0');
-function tick(){
-  const now=new Date();
-  const e=evs.find(x=>x.end>now)||evs[evs.length-1];
-  const k=dd(e);
-  $('ddLabel').textContent=e.ic+' '+e.lab+' D-DAY';
-  $('ddBig').textContent=k>0?'D-'+k:'D-DAY';
-  $('ddDesc').textContent=`${e.m}월 ${e.d}일(${e.w}) · ${e.p}`;
-  let s=Math.max(0,Math.floor((e.t-now)/1000));
-  $('cdD').textContent=Math.floor(s/86400);s%=86400;
-  $('cdH').textContent=p2(Math.floor(s/3600));s%=3600;
-  $('cdM').textContent=p2(Math.floor(s/60));$('cdS').textContent=p2(s%60);
-}
-tick();setInterval(tick,1000);
+const memMonth=()=>{const t=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));return t<new Date(2027,0,1)?0:t.getMonth()};
+{const m=memMonth(),e=MEM[m];$('memLabel').textContent='📖 '+(m+1)+'월 암송';$('memV').textContent=e.v||'이번 달 암송 말씀을 준비 중이에요.';$('memR').textContent=e.r;
+ const box=$('mcards');box.innerHTML=MEM.map((x,i)=>`<section class="mc${x.v?'':' empty'}" aria-label="${i+1}월 암송"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div></section>`).join('');
+ let cur=m;const go=i=>{cur=Math.max(0,Math.min(11,i));box.scrollTo({left:cur*(box.clientWidth+12),behavior:'smooth'});$('mNow').textContent=(cur+1)+'월'};
+ box.addEventListener('scroll',()=>{const i=Math.round(box.scrollLeft/(box.clientWidth+12));if(i!==cur){cur=i;$('mNow').textContent=(cur+1)+'월'}},{passive:true});
+ $('mPrev').onclick=()=>go(cur-1);$('mNext').onclick=()=>go(cur+1);
+ const mo=()=>{$('memSheet').hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{box.scrollLeft=m*(box.clientWidth+12);cur=m;$('mNow').textContent=(m+1)+'월'});$('memClose').focus()};
+ const mc=()=>{$('memSheet').hidden=true;document.body.style.overflow='';$('memMore').focus()};
+ $('memMore').onclick=mo;$('memClose').onclick=mc;$('memSheet').addEventListener('click',e=>{if(e.target===$('memSheet'))mc()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('memSheet').hidden)mc()});}
 
 const root=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)');
 let th=null;try{th=localStorage.getItem('sk-kids-theme')}catch(e){}
