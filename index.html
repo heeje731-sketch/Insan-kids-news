@@ -102,7 +102,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .mtest{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
 .mtest[hidden]{display:none}
 .tcard{flex:1;background:#f8d77a;color:#141414;border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;overflow-y:auto}
-.tcard .tm{font-family:Jua,sans-serif;font-size:44px;line-height:1}
+.tcard .tm{font-family:Jua,sans-serif;font-size:44px;line-height:1;margin-bottom:22px}
 .tcard .tl{font-size:14px;letter-spacing:.06em;opacity:.65;margin:8px 0 22px}
 .tcard .tw{font-family:Jua,sans-serif;font-size:40px;line-height:1.5;white-space:pre-line;word-break:keep-all}
 .tcard.show .tw{font-size:24px;line-height:1.6}
@@ -207,8 +207,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
     <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="tbtn" id="mTestBtn">암송테스트</button><button class="x" id="memClose" aria-label="닫기">✕</button></div>
     <div class="mcards" id="mcards"></div>
     <div class="mtest" id="mtest" hidden>
-      <div class="tcard" id="tcard" role="button" tabindex="0"><div class="tm" id="tM">1월</div><div class="tl" id="tL">첫 단어</div><div class="tw" id="tW"></div><div class="tr" id="tR"></div><div class="th" id="tH">외워 본 다음 눌러서 확인해요</div></div>
-      <div class="tbtns"><button id="tAgain">다시 뽑기</button><button id="tBack">카드 보기</button></div>
+      <div class="tcard" id="tcard" role="button" tabindex="0"><div class="tm" id="tM">1월</div><div class="tw" id="tW"></div><div class="tr" id="tR"></div><div class="th" id="tH">외워 본 다음 눌러서 확인해요</div></div>
+      <div class="tbtns"><button id="tAgain">다시 뽑기</button><button id="tBack">돌아가기</button></div>
     </div>
     <div class="mdots" id="mdots" aria-label="달 고르기"></div>
   </div>
@@ -304,8 +304,8 @@ const memOpen=i=>i===0||kst()>=new Date(2027,i,1); /* 1월은 미리 열어 둠 
  box.addEventListener('scroll',()=>{const h=box.children[0].offsetHeight+14;mark(Math.round(box.scrollTop/h))},{passive:true});
  const tv=$('mtest'),tc=$('tcard');let tk=-1;
  const pick=()=>{const op=MEM.map((x,i)=>i).filter(memOpen);let k=op[Math.floor(Math.random()*op.length)];if(op.length>1&&k===tk)k=op[(op.indexOf(k)+1)%op.length];tk=k;const x=MEM[k];
-  tc.classList.remove('show');$('tM').textContent=(k+1)+'월';$('tL').textContent='첫 단어';$('tW').textContent=x.v.split(/\s/)[0]+' …';$('tR').textContent='';$('tH').textContent='외워 본 다음 눌러서 확인해요'};
- const reveal=()=>{if(tk<0)return;const x=MEM[tk];tc.classList.toggle('show');const on=tc.classList.contains('show');$('tL').textContent=on?'암송 말씀':'첫 단어';$('tW').textContent=on?x.v:x.v.split(/\s/)[0]+' …';$('tR').textContent=on?x.r:'';$('tH').textContent=on?'다시 누르면 첫 단어만 보여요':'외워 본 다음 눌러서 확인해요'};
+  tc.classList.remove('show');$('tM').textContent=(k+1)+'월';$('tW').textContent=x.v.split(/\s/)[0]+' …';$('tR').textContent='';$('tH').textContent='외워 본 다음 눌러서 확인해요'};
+ const reveal=()=>{if(tk<0)return;const x=MEM[tk];tc.classList.toggle('show');const on=tc.classList.contains('show');$('tW').textContent=on?x.v:x.v.split(/\s/)[0]+' …';$('tR').textContent=on?x.r:'';$('tH').textContent=on?'다시 누르면 첫 단어만 보여요':'외워 본 다음 눌러서 확인해요'};
  const testMode=on=>{tv.hidden=!on;box.hidden=on;dt.hidden=on;$('mTestBtn').hidden=on;if(on)pick()};
  $('mTestBtn').onclick=()=>testMode(true);$('tBack').onclick=()=>testMode(false);$('tAgain').onclick=pick;
  tc.onclick=reveal;tc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
