@@ -79,6 +79,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .memv{font-family:Jua,sans-serif;font-size:21px!important;line-height:1.55;margin:14px 0 6px!important;white-space:pre-line!important;word-break:keep-all}
 .memr{margin:0!important;font-size:15px!important;color:#f8d77a;opacity:.9}
 .msheet .box{height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.mcards[hidden],.mdots[hidden]{display:none!important}
 .mcards{flex:1;overflow-y:auto;scroll-snap-type:y mandatory;min-height:0;display:flex;flex-direction:column;gap:14px;padding-bottom:4px}
 .mc{flex:0 0 100%;scroll-snap-align:start;perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mc .in{position:relative;height:100%;transition:transform .6s;transform-style:preserve-3d}
@@ -97,6 +98,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .mdots button.on{background:#141414;color:#f8d77a}
 .mc .tap{position:absolute;top:16px;right:18px;font-size:13px;opacity:.6;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px}
 .mc .b .tap{background:rgba(0,0,0,.08)}
+.shHead .tbtn{margin-left:auto;margin-right:8px;border:0;border-radius:999px;background:var(--red);color:#fff;font-family:Jua,sans-serif;font-size:15px;padding:9px 14px;white-space:nowrap}
+.mtest{flex:1;display:flex;flex-direction:column;gap:12px;min-height:0}
+.mtest[hidden]{display:none}
+.tcard{flex:1;background:#f8d77a;color:#141414;border-radius:26px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;overflow-y:auto}
+.tcard .tm{font-family:Jua,sans-serif;font-size:44px;line-height:1}
+.tcard .tl{font-size:14px;letter-spacing:.06em;opacity:.65;margin:8px 0 22px}
+.tcard .tw{font-family:Jua,sans-serif;font-size:40px;line-height:1.5;white-space:pre-line;word-break:keep-all}
+.tcard.show .tw{font-size:24px;line-height:1.6}
+.tcard .tr{margin-top:16px;font-size:16px;opacity:.75}
+.tcard .th{margin-top:26px;font-size:14px;opacity:.6}
+.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbtns button{border:0;border-radius:18px;min-height:52px;background:var(--card);color:var(--ink);font-family:Jua,sans-serif;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.tbtns #tAgain{background:#141414;color:#f8d77a}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -190,8 +204,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 
 <div class="sheet msheet" id="memSheet" role="dialog" aria-modal="true" aria-labelledby="memTitle" hidden>
   <div class="box">
-    <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="x" id="memClose" aria-label="닫기">✕</button></div>
+    <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="tbtn" id="mTestBtn">암송테스트</button><button class="x" id="memClose" aria-label="닫기">✕</button></div>
     <div class="mcards" id="mcards"></div>
+    <div class="mtest" id="mtest" hidden>
+      <div class="tcard" id="tcard" role="button" tabindex="0"><div class="tm" id="tM">1월</div><div class="tl" id="tL">첫 단어</div><div class="tw" id="tW"></div><div class="tr" id="tR"></div><div class="th" id="tH">외워 본 다음 눌러서 확인해요</div></div>
+      <div class="tbtns"><button id="tAgain">다시 뽑기</button><button id="tBack">카드 보기</button></div>
+    </div>
     <div class="mdots" id="mdots" aria-label="달 고르기"></div>
   </div>
 </div>
@@ -277,14 +295,21 @@ const memMonth=()=>{const t=kst();return t<new Date(2027,0,1)?0:t.getFullYear()>
 /* 매달 1일 0시(한국 시간)에 그달 카드가 열림 */
 const memOpen=i=>i===0||kst()>=new Date(2027,i,1); /* 1월은 미리 열어 둠 */
 {const m=memMonth(),e=MEM[m],op=memOpen(m);$('memLabel').textContent='📖 '+(m+1)+'월 암송';$('memV').textContent=op?e.v:'🔒 '+(m+1)+'월 1일에 열려요';$('memR').textContent=op?e.r:'';
- const box=$('mcards');box.innerHTML=MEM.map((x,i)=>memOpen(i)?`<section class="mc" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 누르면 뒤집혀요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div><div class="tap">카드를 뒤집어요</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div><div class="tap">카드를 뒤집어요</div></div></div></section>`:`<section class="mc lock" aria-label="${i+1}월 암송 카드, ${i+1}월 1일에 열려요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="lk">🔒</div><div class="mv">${i+1}월 1일에 열려요</div></div></div></section>`).join('');
+ const box=$('mcards');box.innerHTML=MEM.map((x,i)=>memOpen(i)?`<section class="mc" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 누르면 뒤집혀요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div></div></div></section>`:`<section class="mc lock" aria-label="${i+1}월 암송 카드, ${i+1}월 1일에 열려요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="lk">🔒</div><div class="mv">${i+1}월 1일에 열려요</div></div></div></section>`).join('');
  box.querySelectorAll('.mc:not(.lock)').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
  const dt=$('mdots');dt.innerHTML=MEM.map((x,i)=>`<button class="${memOpen(i)?'':'lk'}" aria-label="${i+1}월${memOpen(i)?'':', 아직 안 열림'}">${i+1}</button>`).join('');
  const mark=i=>dt.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===i));
  const toCard=(i,sm)=>box.scrollTo({top:box.children[i].offsetTop-box.offsetTop,behavior:sm?'smooth':'auto'});
  dt.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{toCard(i,true);mark(i)});
  box.addEventListener('scroll',()=>{const h=box.children[0].offsetHeight+14;mark(Math.round(box.scrollTop/h))},{passive:true});
- const mo=()=>{$('memSheet').hidden=false;document.body.style.overflow='hidden';box.querySelectorAll('.mc').forEach(c=>c.classList.remove('flip'));requestAnimationFrame(()=>{toCard(m);mark(m)});$('memClose').focus()};
+ const tv=$('mtest'),tc=$('tcard');let tk=-1;
+ const pick=()=>{const op=MEM.map((x,i)=>i).filter(memOpen);let k=op[Math.floor(Math.random()*op.length)];if(op.length>1&&k===tk)k=op[(op.indexOf(k)+1)%op.length];tk=k;const x=MEM[k];
+  tc.classList.remove('show');$('tM').textContent=(k+1)+'월';$('tL').textContent='첫 단어';$('tW').textContent=x.v.split(/\s/)[0]+' …';$('tR').textContent='';$('tH').textContent='외워 본 다음 눌러서 확인해요'};
+ const reveal=()=>{if(tk<0)return;const x=MEM[tk];tc.classList.toggle('show');const on=tc.classList.contains('show');$('tL').textContent=on?'암송 말씀':'첫 단어';$('tW').textContent=on?x.v:x.v.split(/\s/)[0]+' …';$('tR').textContent=on?x.r:'';$('tH').textContent=on?'다시 누르면 첫 단어만 보여요':'외워 본 다음 눌러서 확인해요'};
+ const testMode=on=>{tv.hidden=!on;box.hidden=on;dt.hidden=on;$('mTestBtn').hidden=on;if(on)pick()};
+ $('mTestBtn').onclick=()=>testMode(true);$('tBack').onclick=()=>testMode(false);$('tAgain').onclick=pick;
+ tc.onclick=reveal;tc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}};
+ const mo=()=>{testMode(false);$('memSheet').hidden=false;document.body.style.overflow='hidden';box.querySelectorAll('.mc').forEach(c=>c.classList.remove('flip'));requestAnimationFrame(()=>{toCard(m);mark(m)});$('memClose').focus()};
  const mc=()=>{$('memSheet').hidden=true;document.body.style.overflow='';$('memMore').focus()};
  $('memMore').onclick=mo;$('memClose').onclick=mc;$('memSheet').addEventListener('click',e=>{if(e.target===$('memSheet'))mc()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('memSheet').hidden)mc()});}
