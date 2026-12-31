@@ -275,7 +275,7 @@ const MEM=[
 const kst=()=>new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
 const memMonth=()=>{const t=kst();return t<new Date(2027,0,1)?0:t.getFullYear()>2027?11:t.getMonth()};
 /* 매달 1일 0시(한국 시간)에 그달 카드가 열림 */
-const memOpen=i=>kst()>=new Date(2027,i,1);
+const memOpen=i=>i===0||kst()>=new Date(2027,i,1); /* 1월은 미리 열어 둠 */
 {const m=memMonth(),e=MEM[m],op=memOpen(m);$('memLabel').textContent='📖 '+(m+1)+'월 암송';$('memV').textContent=op?e.v:'🔒 '+(m+1)+'월 1일에 열려요';$('memR').textContent=op?e.r:'';
  const box=$('mcards');box.innerHTML=MEM.map((x,i)=>memOpen(i)?`<section class="mc" role="button" tabindex="0" aria-label="${i+1}월 암송 카드, 누르면 뒤집혀요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="mv">${x.v||'준비 중이에요'}</div><div class="mr">${x.r}</div><div class="tap">카드를 뒤집어요</div></div><div class="b"><div class="bt">${i+1}월<br>암송</div><div class="tap">카드를 뒤집어요</div></div></div></section>`:`<section class="mc lock" aria-label="${i+1}월 암송 카드, ${i+1}월 1일에 열려요"><div class="in"><div class="f"><div class="mm">${i+1}월</div><div class="ml">MEMORY VERSE</div><div class="lk">🔒</div><div class="mv">${i+1}월 1일에 열려요</div></div></div></section>`).join('');
  box.querySelectorAll('.mc:not(.lock)').forEach(c=>{const t=()=>c.classList.toggle('flip');c.onclick=t;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
