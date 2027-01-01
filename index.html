@@ -126,6 +126,61 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .sch li.next span::after{content:'이번 주';margin-left:8px;font-size:12px;background:#f8d77a;color:#141414;border-radius:99px;padding:2px 8px;vertical-align:2px}
 .mem .spc{margin:14px 0 0!important;background:rgba(248,215,122,.14);border-radius:14px;padding:11px 14px;font-size:15px!important;line-height:1.5;color:#f8d77a}
 .mem .spc b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#fff}
+.tpBtn{display:block;margin:22px auto 8px;border:0;border-radius:999px;background:var(--card);color:var(--mute,#8a8478);font:600 14px system-ui;padding:11px 20px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tsheet .box{max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+.tpLock[hidden],.tpList[hidden]{display:none!important}
+.tpLock{display:flex;flex-direction:column;gap:10px;padding:18px 2px 8px}
+.tpLock label{font-size:15px;opacity:.75}
+.tpLock input{font-size:24px;letter-spacing:.3em;text-align:center;padding:14px;border-radius:16px;border:2px solid light-dark(#e6e0d4,#3a362d);background:var(--card);color:var(--ink)}
+.tpLock button{border:0;border-radius:16px;min-height:52px;background:#141414;color:#f8d77a;font-family:Jua,sans-serif;font-size:19px}
+.tpAsk{margin:4px 0 0;text-align:center;font-size:14px;line-height:1.7;opacity:.8}
+.tpAsk a{color:inherit;font-weight:700;text-decoration:none}
+.tpErr{min-height:1.2em;margin:0;color:var(--red);font-size:14px;text-align:center}
+.tpList{overflow-y:auto;flex:1;min-height:0;padding-bottom:8px}
+.tpCls{margin:14px 0 6px;font-family:Jua,sans-serif;font-size:19px}
+.tpCls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tpCls small{font:inherit;margin-left:8px}
+.tpCls .tcb{display:flex;gap:8px}
+.tpCls .tcn{display:block;font:400 14px system-ui;font-style:normal;opacity:.7;margin-top:2px}
+.tpCls .tcb a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f8d77a;text-decoration:none;font-size:17px}
+.tpQ{margin:10px 0 4px;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid light-dark(#e6e0d4,#3a362d);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
+.tpQ[hidden]{display:none}
+.tpHide{display:none!important}
+.tpSec{margin-bottom:4px}
+.tpSec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tpSec>summary::-webkit-details-marker{display:none}
+.tpSec>summary .tpCls{flex:1;margin:12px 0}
+.tpSec>summary::after{content:'+ 더보기';flex:0 0 auto;padding:6px 12px;border-radius:999px;background:var(--card);font:700 14px system-ui;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tpSec[open]>summary::after{content:'− 접기'}
+.tpTop>summary{flex-wrap:wrap}
+.tpTop>summary .tpPin{flex:0 0 100%;order:3;margin-bottom:6px}
+.tpT{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}
+.tpT .tt{display:block;background:#f8d77a;color:#141414;border-radius:12px;padding:7px 6px;text-decoration:none;text-align:center}
+.tpT .tt:not([href]){background:var(--card);color:var(--ink);opacity:.7}
+.tpT b{font-size:18px}
+.tpT span{display:block;font-size:12px;margin-top:1px;letter-spacing:-.02em}
+.tpRow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:10px 12px;margin-bottom:6px}
+.tpRow .nm{font-weight:700;min-width:4.2em}
+.tpRow .pn{white-space:nowrap}
+.tpRow .att.a-y{background:#dff3e4;color:#1d6b35}.tpRow .att.a-o{background:#e3ecfb;color:#2a4f8f}.tpRow .att.a-n{background:#f6e0e0;color:#8f2a2a}
+.tpRow .att{font-style:normal;font-size:10.5px;background:light-dark(#efe9dc,#2b2822);border-radius:99px;padding:1px 6px;margin-left:3px;vertical-align:1px;white-space:nowrap}
+.tpRow .nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tpRow .ed{border:0;background:none;padding:0;font:12px system-ui;color:inherit;opacity:.55}
+.tpRow .cts{flex:1;display:flex;flex-direction:column;gap:8px}
+.tpRow .ct{display:flex;align-items:center;gap:8px}
+.tpRow .pr{flex:1;font-size:14px;opacity:.75}
+.tpRow a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:light-dark(#f4efe4,#2b2822);text-decoration:none;font-size:17px}
+.sheet.esheet{z-index:200}
+.edForm{display:flex;flex-direction:column;gap:12px;padding:8px 0 4px;overflow-y:auto}
+.edForm .ep{background:var(--card);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.edForm .ep label{font-size:12px;opacity:.7;display:flex;flex-direction:column;gap:4px}
+.edForm input[type=text],.edForm input[type=tel]{font-size:16px;padding:9px 10px;border-radius:10px;border:1.5px solid light-dark(#e6e0d4,#3a362d);background:var(--bg,transparent);color:var(--ink)}
+.edAtt{border:0;margin:0;padding:10px 12px;background:var(--card);border-radius:14px;display:flex;flex-direction:column;gap:10px}
+.edAtt legend{font-weight:700;padding:0;margin-bottom:6px;float:left;width:100%}
+.edAtt label{font-size:16px;display:flex;align-items:center;gap:8px}
+.edAtt input{width:20px;height:20px}
+.edSave{border:0;border-radius:16px;min-height:52px;background:#141414;color:#f8d77a;font-family:Jua,sans-serif;font-size:19px}
+.edNote{margin:0;text-align:center;font-size:13px;opacity:.6}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -209,7 +264,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <div class="card dday mem" aria-roledescription="슬라이드">
   <div class="slides" id="slides">
     <section class="sl" aria-label="이번 달 암송">
-      <div class="row"><span id="memLabel">📖 1월 암송</span><button class="more" id="memMore">+ 더보기</button></div>
+      <div class="row"><span id="memLabel">📖 1월 암송</span><button class="more" id="memMore">+ 암송 더보기</button></div>
       <p class="memv" id="memV"></p>
       <p class="memr" id="memR"></p>
     </section>
@@ -230,8 +285,33 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <div class="n"><span class="no">1</span><div class="roles"><span>성경봉독</span><b id="rRead">임지연 어린이</b><span>헌금위원</span><b id="rOff">김한그루 어린이</b><span>대표기도</span><b id="rPray">신지아 선생님</b></div></div>
 <div class="n"><span class="no">2</span><div><p><span class="hl">2027 아동부 표어</span></p><p class="motto">더 많이 모이자!<br>더 신나게 예배하자!</p></div></div>
 
+<button class="tpBtn" id="tpBtn">🔒 Teacher's page</button>
 </main>
 
+<div class="sheet esheet" id="edSheet" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden>
+  <div class="box">
+    <div class="shHead"><h2 id="edTitle">수정</h2><button class="x" id="edClose" aria-label="닫기">✕</button></div>
+    <form id="edForm" class="edForm">
+      <div id="edPeople"></div>
+      <fieldset class="edAtt"><legend>부모님 교회 출석</legend>
+        <label><input type="radio" name="att" value="출석"> 출석 (일산신광)</label>
+        <label><input type="radio" name="att" value="타교회"> 타교회</label>
+        <label><input type="radio" name="att" value="모름"> 모름</label>
+        <label><input type="radio" name="att" value="미출석"> 어떤 교회도 출석하지 않음</label>
+      </fieldset>
+      <button type="submit" class="edSave">수정 보내기</button>
+      <p class="edNote">지금은 사역자에게 문자로 전달돼요.</p>
+    </form>
+  </div>
+</div>
+<div class="sheet tsheet" id="tpSheet" role="dialog" aria-modal="true" aria-labelledby="tpTitle" hidden>
+  <div class="box">
+    <div class="shHead"><h2 id="tpTitle">Teacher's page</h2><button class="x" id="tpClose" aria-label="닫기">✕</button></div>
+    <form class="tpLock" id="tpLock"><label for="tpPw">선생님 비밀번호</label><input id="tpPw" type="password" inputmode="numeric" autocomplete="off" required><button type="submit" id="tpGo">열기</button><p class="tpErr" id="tpErr" role="alert"></p><p class="tpAsk">비밀번호는 사역자에게 문의 바랍니다<br><a href="tel:01056889195">📞 010-5688-9195</a></p></form>
+    <input class="tpQ" id="tpQ" type="search" placeholder="🔍 이름이나 번호로 찾기" aria-label="이름이나 번호로 찾기" hidden>
+    <div class="tpList" id="tpList" hidden></div>
+  </div>
+</div>
 <div class="sheet msheet" id="memSheet" role="dialog" aria-modal="true" aria-labelledby="memTitle" hidden>
   <div class="box">
     <div class="shHead"><h2 id="memTitle">2027 암송카드</h2><button class="tbtn" id="mTestBtn">암송테스트</button><button class="x" id="memClose" aria-label="닫기">✕</button></div>
@@ -392,6 +472,59 @@ addEventListener('appinstalled',()=>{$('addHome').hidden=true;close()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
+
+/* ===== Teacher's page: 명단은 구글 시트(아동부 소식지)에 있음, 비밀번호는 Apps Script에서 확인 ===== */
+{const $=i=>document.getElementById(i),TP=null;
+ const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+ /* 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 암호화된 명단을 씀 */
+ const API='https://script.google.com/macros/s/AKfycbw_vfEU_WAiWEEVcuqYAkfGo9jLQhTH6zsPdgPU9EiHlcWqkG9COLAXhMousFIvQURKZw/exec';let PWD='';
+ const fromApi=r=>{const tel={};r.teachers.forEach(t=>tel[t.n]=t.c);window.TP_PIN=r.teachers.filter(t=>t.pin).map(t=>t.n);const G=[],m={};
+  r.kids.forEach(k=>{const key=k.g+'|'+k.t;if(!m[key]){m[key]={g:k.g,t:k.t,tc:tel[k.t]||'',k:[]};G.push(m[key])}
+   const l=[{p:k.p1,c:k.c1}];if(k.p2||k.c2)l.push({p:k.p2,c:k.c2});m[key].k.push({n:k.n,t:k.t,l,a:k.a})});
+  const ct=new Set(G.map(c=>c.t));G.push({g:'선생님',t:'',k:r.teachers.filter(t=>!ct.has(t.n)).map(t=>({n:t.n,p:'',c:t.c}))});return G};
+ const post=async o=>{const r=await (await fetch(API,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw new Error(r.err);return fromApi(r.data)};
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const unlock=async pw=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(TP.s),iterations:TP.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(TP.i)},key,b(TP.d))))};
+ const render=d=>{const T=[...d.filter(c=>c.t).map(c=>({n:c.t,g:c.g,c:c.tc||''})),...d.filter(c=>c.g==='선생님').flatMap(c=>c.k.map(k=>({n:k.n,g:'',c:k.c||''})))];
+  const card=t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`};const PIN=window.TP_PIN||['신명안','김시호','양현진'],pin=PIN.map(n=>T.find(t=>t.n===n)).filter(Boolean);
+  const top=`<details class="tpSec tpTop"><summary><h3 class="tpCls"><span>선생님 연락처</span></h3></summary><div class="tpT">${T.filter(t=>!PIN.includes(t.n)).map(t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`}).join('')}</div></details>`;
+  const pinH=pin.length?`<div class="tpT tpPin">${pin.map(card).join('')}</div>`:'';
+  $('tpList').innerHTML=top.replace('</h3></summary>','</h3>'+pinH+'</summary>')+d.filter(c=>c.g!=='선생님').map(c=>`<section class="tpGrp"><h3 class="tpCls"><span>${esc(c.g)}${c.t?`<small>${esc(c.t)} 선생님</small>`:''}${c.tc?`<em class="tcn">${esc(c.tc)}</em>`:''}</span>${c.tc?`<span class="tcb"><a href="tel:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 전화">📞</a><a href="sms:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 문자">💬</a></span>`:''}</h3>`+c.k.map(k=>{const L=k.l||[{p:k.p,c:k.c}],A=k.a?`<em class="att a-${({'출석':'y','타교회':'o','모름':'u','미출석':'n'})[k.a]||'u'}">${esc(k.a)}</em>`:'';return `<div class="tpRow"><span class="nm">${esc(k.n)}<button class="ed" type="button" data-n="${esc(k.n)}" aria-label="${esc(k.n)} 정보 수정 요청">✏️ 수정</button></span><div class="cts">${L.map(x=>{const t=(x.c||'').replace(/[^0-9+]/g,'');return `<div class="ct"><span class="pr"><span class="pn">${x.p?esc(x.p)+' '+A:A}</span>${x.c?'<br>'+esc(x.c):''}</span>${t?`<a href="tel:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 전화">📞</a><a href="sms:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 문자">💬</a>`:''}</div>`}).join('')}</div></div>`}).join('')+'</section>').join('')};
+ const find=()=>{const q=$('tpQ').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),L=$('tpList');
+  const hit=el=>{const t=el.textContent.toLowerCase();return t.includes(q)||(qd.length>=3&&t.replace(/\D/g,'').includes(qd))};
+  L.querySelectorAll('.tpSec,.tpGrp').forEach(sec=>{const items=[...sec.querySelectorAll('.tpRow,.tt')];
+   if(!q){items.forEach(x=>x.classList.remove('tpHide'));sec.classList.remove('tpHide');if(sec.dataset.auto){sec.open=false;delete sec.dataset.auto}return}
+   const head=hit(sec.querySelector('summary,h3'));let any=head;
+   items.forEach(x=>{const m=head||hit(x);x.classList.toggle('tpHide',!m);if(m)any=true});
+   sec.classList.toggle('tpHide',!any);if(any&&sec.tagName==='DETAILS'&&!sec.open){sec.open=true;sec.dataset.auto=1}})};
+ $('tpQ').addEventListener('input',find);
+ let DATA=null,cur=null;
+ $('tpList').addEventListener('click',e=>{const b=e.target.closest('.ed');if(!b||!DATA)return;cur=null;DATA.forEach(c=>c.k.forEach(k=>{if(k.n===b.dataset.n)cur=k}));if(!cur)return;
+  const L=(cur.l||[{p:cur.p,c:cur.c}]).slice(0,2);while(L.length<2)L.push({p:'',c:''});$('edTitle').textContent=cur.n+' 수정';
+  $('edPeople').innerHTML=L.map((x,i)=>`<div class="ep"><label>부모님<input type="text" name="p${i}" value="${esc(x.p||'')}" placeholder="${i?'(아빠) 이름':'(엄마) 이름'}"></label><label>전화번호<input type="tel" name="c${i}" value="${esc(x.c||'')}" placeholder="010-0000-0000"></label></div>`).join('');
+  $('edForm').querySelectorAll('input[name=att]').forEach(r=>r.checked=r.value===(cur.a||'모름'));
+  $('edSheet').hidden=false});
+ const edClose=()=>{$('edSheet').hidden=true};$('edClose').onclick=edClose;$('edSheet').addEventListener('click',e=>{if(e.target===$('edSheet'))edClose()});
+ $('edForm').onsubmit=async e=>{e.preventDefault();const f=new FormData($('edForm'));const v=i=>(f.get(i)||'').trim();
+  if(API){const btn=$('edForm').querySelector('.edSave');btn.disabled=true;btn.textContent='저장 중…';
+   try{DATA=await post({pw:PWD,action:'edit',n:cur.n,t:cur.t||'',p1:v('p0'),c1:v('c0'),p2:v('p1'),c2:v('c1'),a:f.get('att')||''});render(DATA);find();edClose()}
+   catch(_){alert('저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')}
+   btn.disabled=false;btn.textContent='저장하기';return}
+  const m=`[아동부 Teacher's page 수정]\n${cur.n}\n${v('p0')||'-'} ${v('c0')||'-'}${v('p1')||v('c1')?`\n${v('p1')} ${v('c1')}`:''}\n출석: ${f.get('att')||'-'}`;
+  location.href='sms:01056889195'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(m);edClose()};
+ if(API){$('edForm').querySelector('.edSave').textContent='저장하기';$('edForm').querySelector('.edNote').textContent='저장하면 모든 선생님 화면과 구글 시트에 바로 반영돼요.'}
+
+ const reset=()=>{DATA=null;PWD='';$('edSheet').hidden=true;$('tpList').hidden=true;$('tpQ').hidden=true;$('tpQ').value='';$('tpList').innerHTML='';$('tpLock').hidden=false;$('tpPw').value='';$('tpErr').textContent=''};
+ const op=()=>{reset();$('tpSheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('tpPw').focus(),50)};
+ const cl=()=>{reset();$('tpSheet').hidden=true;document.body.style.overflow='';$('tpBtn').focus()};
+ $('tpBtn').onclick=op;$('tpClose').onclick=cl;$('tpSheet').addEventListener('click',e=>{if(e.target===$('tpSheet'))cl()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tpSheet').hidden)cl()});
+ $('tpLock').onsubmit=async e=>{e.preventDefault();$('tpGo').disabled=true;$('tpGo').textContent='여는 중…';$('tpErr').textContent='';
+  try{const pw=$('tpPw').value;DATA=API?await post({pw}):await unlock(pw);PWD=pw;render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value=''}
+  catch(er){$('tpErr').textContent=er&&er.message==='locked'?'잠시 후에 다시 해 주세요':(er&&er.message==='pw'||!API)?'비밀번호가 맞지 않아요':'연결이 안 돼요. 인터넷을 확인해 주세요'}
+  $('tpGo').disabled=false;$('tpGo').textContent='열기'};}
 /* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
 {const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
@@ -416,8 +549,9 @@ var G2=['고나은','윤하랑','서민준','최소명','이정원','백민규',
 var G1=['김시온','조현이','김선화'];
 var READ=[].concat(G5,G34,G2), READ0=READ.indexOf('김시진');
 var OFF=[].concat(G2,G34,G5,G1), OFF0=0;
-var PRAY=['신명안','이세은','이정애','박경화','박지은','이정화','김서경','권효정','이예구','김시호','양현진','신지아'];
-var PRAY_FIRST=[]; /* 한 번만 맨 앞에 넣을 선생님 */
+var PRAY=['신명안','이정애','이세은','박경화','박지은','이정화','김서경','권효정','이예구','김시호','양현진'];
+var PRAY_FIRST=['신명안','강중모']; /* 첫 바퀴: 1월 3일 신명안, 1월 10일 강중모 장로님, 그다음 이세은부터 */
+var TITLE={'강중모':'장로님'};
 var ABS={ /* 예: '2027-01-10':['김시진'] */ };
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function mk(list,start,first){var q=(first||[]).slice(),i=start,owe=[];
@@ -427,12 +561,12 @@ function mk(list,start,first){var q=(first||[]).slice(),i=start,owe=[];
       if(absent.indexOf(n)>=0||ban.indexOf(n)>=0){owe.push(n);continue}return n}
     return '';}}
 var k=skSunday(),s=new Date(START+'T00:00:00');
-var weeks=Math.round((k-s)/864e5/7),R=mk(READ,READ0),O=mk(OFF,OFF0),P=mk(PRAY,0,PRAY_FIRST),r,o,p;
+var weeks=Math.round((k-s)/864e5/7),R=mk(READ,READ0),O=mk(OFF,OFF0),P=mk(PRAY,1,PRAY_FIRST),r,o,p;
 for(var w=0;w<=weeks;w++){var d=new Date(s);d.setDate(s.getDate()+7*w);var a=ABS[ymd(d)]||[];
   r=R(a,[]);o=O(a,[r]);p=P(a,[]);}
 document.getElementById('rRead').textContent=r+' 어린이';
 document.getElementById('rOff').textContent=o+' 어린이';
-document.getElementById('rPray').textContent=p+' 선생님';
+document.getElementById('rPray').textContent=p+' '+(TITLE[p]||'선생님');
 })();
 </script>
 </body>
