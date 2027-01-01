@@ -114,7 +114,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .mem .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;align-items:stretch}
 .mem .slides::-webkit-scrollbar{display:none}
 .mem .sl{flex:0 0 100%;box-sizing:border-box;padding:0 22px;scroll-snap-align:start}
-.mem .sdots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.mem .snav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.mem .sarr{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#f8d77a;font-size:24px;line-height:30px;padding:0;font-family:system-ui}
+.mem .sdots{display:flex;justify-content:center;gap:8px}
 .mem .sdots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);transition:width .3s}
 .mem .sdots button.on{width:22px;background:#f8d77a}
 .sch{list-style:none;margin:14px 0 0;padding:0}
@@ -222,7 +224,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
       <p class="spc">🙏 1월 7일~9일<br><b>첫 삼일 특별새벽기도회</b></p>
     </section>
   </div>
-  <div class="sdots" id="sdots"><button aria-label="암송 보기" class="on"></button><button aria-label="일정 보기"></button></div>
+  <div class="snav"><button class="sarr" id="sPrev" aria-label="이전">‹</button><div class="sdots" id="sdots"><button aria-label="암송 보기" class="on"></button><button aria-label="일정 보기"></button></div><button class="sarr" id="sNext" aria-label="다음">›</button></div>
 </div>
 
 <div class="n"><span class="no">1</span><div class="roles"><span>성경봉독</span><b id="rRead">임지연 어린이</b><span>헌금위원</span><b id="rOff">김한그루 어린이</b><span>대표기도</span><b id="rPray">신지아 선생님</b></div></div>
@@ -395,6 +397,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}},{passive:true});
  dots.forEach((d,i)=>d.onclick=()=>{hold=Date.now();go(i)});
+ $('sPrev').onclick=()=>{hold=Date.now();go(cur-1)};$('sNext').onclick=()=>{hold=Date.now();go(cur+1)};
  ['touchstart','pointerdown'].forEach(e=>sl.addEventListener(e,()=>hold=Date.now(),{passive:true}));
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(Date.now()-hold>10000&&document.visibilityState==='visible'&&$('memSheet').hidden)go(cur+1)},6000);
  /* 지난 주일은 흐리게, 이번 주일 표시 */
