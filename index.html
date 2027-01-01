@@ -111,6 +111,19 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tbtns button{border:0;border-radius:18px;min-height:52px;background:var(--card);color:var(--ink);font-family:Jua,sans-serif;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
 .tbtns #tAgain{background:#141414;color:#f8d77a}
+.mem .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;align-items:stretch}
+.mem .slides::-webkit-scrollbar{display:none}
+.mem .sl{flex:0 0 100%;box-sizing:border-box;padding:0 22px;scroll-snap-align:start}
+.mem .sdots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.mem .sdots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:rgba(255,255,255,.3);transition:width .3s}
+.mem .sdots button.on{width:22px;background:#f8d77a}
+.sch{list-style:none;margin:14px 0 0;padding:0}
+.sch li{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px}
+.sch li b{font-family:Jua,sans-serif;font-weight:400;color:#f8d77a;min-width:5.2em}
+.sch li.past{opacity:.4}
+.sch li.next span::after{content:'이번 주';margin-left:8px;font-size:12px;background:#f8d77a;color:#141414;border-radius:99px;padding:2px 8px;vertical-align:2px}
+.mem .spc{margin:14px 0 0!important;background:rgba(248,215,122,.14);border-radius:14px;padding:11px 14px;font-size:15px!important;line-height:1.5;color:#f8d77a}
+.mem .spc b{font-family:Jua,sans-serif;font-weight:400;font-size:18px;color:#fff}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -191,10 +204,25 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
   </div>
 </header>
 
-<div class="card dday mem">
-  <div class="row"><span id="memLabel">📖 1월 암송</span><button class="more" id="memMore">+ 더보기</button></div>
-  <p class="memv" id="memV"></p>
-  <p class="memr" id="memR"></p>
+<div class="card dday mem" aria-roledescription="슬라이드">
+  <div class="slides" id="slides">
+    <section class="sl" aria-label="이번 달 암송">
+      <div class="row"><span id="memLabel">📖 1월 암송</span><button class="more" id="memMore">+ 더보기</button></div>
+      <p class="memv" id="memV"></p>
+      <p class="memr" id="memR"></p>
+    </section>
+    <section class="sl" aria-label="1월 일정">
+      <div class="row"><span>📅 1월 일정</span></div>
+      <ul class="sch" id="sch">
+        <li data-d="2027-01-03"><b>1월 3일</b><span>반별모임</span></li>
+        <li data-d="2027-01-10"><b>1월 10일</b><span>반별모임</span></li>
+        <li data-d="2027-01-17"><b>1월 17일</b><span>레크리에이션</span></li>
+        <li data-d="2027-01-24"><b>1월 24일</b><span>반별모임</span></li>
+      </ul>
+      <p class="spc">🙏 1월 7일~9일<br><b>첫 삼일 특별새벽기도회</b></p>
+    </section>
+  </div>
+  <div class="sdots" id="sdots"><button aria-label="암송 보기" class="on"></button><button aria-label="일정 보기"></button></div>
 </div>
 
 <div class="n"><span class="no">1</span><div class="roles"><span>성경봉독</span><b id="rRead">임지연 어린이</b><span>헌금위원</span><b id="rOff">김한그루 어린이</b><span>대표기도</span><b id="rPray">신지아 선생님</b></div></div>
@@ -361,6 +389,17 @@ addEventListener('appinstalled',()=>{$('addHome').hidden=true;close()});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+/* ===== 위 카드 슬라이드: 암송 → 일정, 6초마다 넘어감 ===== */
+{const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=0;
+ const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
+ sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}},{passive:true});
+ dots.forEach((d,i)=>d.onclick=()=>{hold=Date.now();go(i)});
+ ['touchstart','pointerdown'].forEach(e=>sl.addEventListener(e,()=>hold=Date.now(),{passive:true}));
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(Date.now()-hold>10000&&document.visibilityState==='visible'&&$('memSheet').hidden)go(cur+1)},6000);
+ /* 지난 주일은 흐리게, 이번 주일 표시 */
+ const su=skSunday(),key=su.getFullYear()+'-'+('0'+(su.getMonth()+1)).slice(-2)+'-'+('0'+su.getDate()).slice(-2);
+ $('sch').querySelectorAll('li').forEach(li=>{if(li.dataset.d<key)li.classList.add('past');else if(li.dataset.d===key)li.classList.add('next')});}
 </script>
 <script>
 /* ===== 섬김이 자동 순서 (2027-01-03 주일부터) =====
