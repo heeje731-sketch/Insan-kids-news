@@ -144,7 +144,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .tpCls .tcn{display:block;font:400 14px system-ui;font-style:normal;opacity:.7;margin-top:2px}
 .tpCls .tcb a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f8d77a;text-decoration:none;font-size:17px}
 .tpQ{margin:10px 0 4px;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid light-dark(#e6e0d4,#3a362d);background:var(--card);color:var(--ink);width:100%;box-sizing:border-box}
-.tpQ[hidden]{display:none}
+.tpQ[hidden],.tpOut[hidden]{display:none}
+.tpKeep{display:flex;align-items:center;gap:8px;font-size:15px;opacity:.85}.tpKeep input{width:20px;height:20px}
+.tpOut{align-self:flex-end;border:0;background:none;color:inherit;opacity:.6;font:13px system-ui;text-decoration:underline;padding:4px 2px;margin-top:-6px}
 .tpHide{display:none!important}
 .tpSec{margin-bottom:4px}
 .tpSec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px}
@@ -307,7 +309,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <div class="sheet tsheet" id="tpSheet" role="dialog" aria-modal="true" aria-labelledby="tpTitle" hidden>
   <div class="box">
     <div class="shHead"><h2 id="tpTitle">Teacher's page</h2><button class="x" id="tpClose" aria-label="닫기">✕</button></div>
-    <form class="tpLock" id="tpLock"><label for="tpPw">선생님 비밀번호</label><input id="tpPw" type="password" inputmode="numeric" autocomplete="off" required><button type="submit" id="tpGo">열기</button><p class="tpErr" id="tpErr" role="alert"></p><p class="tpAsk">비밀번호는 사역자에게 문의 바랍니다<br><a href="tel:01056889195">📞 010-5688-9195</a></p></form>
+    <form class="tpLock" id="tpLock"><label for="tpPw">선생님 비밀번호</label><input id="tpPw" type="password" inputmode="numeric" autocomplete="off" required><label class="tpKeep"><input type="checkbox" id="tpKeep" checked> 이 폰에서 로그인 유지</label><button type="submit" id="tpGo">열기</button><p class="tpErr" id="tpErr" role="alert"></p><p class="tpAsk">비밀번호는 사역자에게 문의 바랍니다<br><a href="tel:01056889195">📞 010-5688-9195</a></p></form>
+    <button class="tpOut" id="tpOut" type="button" hidden>로그아웃</button>
     <input class="tpQ" id="tpQ" type="search" placeholder="🔍 이름이나 번호로 찾기" aria-label="이름이나 번호로 찾기" hidden>
     <div class="tpList" id="tpList" hidden></div>
   </div>
@@ -478,6 +481,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
  /* 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 암호화된 명단을 씀 */
  const API='https://script.google.com/macros/s/AKfycbw_vfEU_WAiWEEVcuqYAkfGo9jLQhTH6zsPdgPU9EiHlcWqkG9COLAXhMousFIvQURKZw/exec';let PWD='';
+ const KEY='sk-kids-tp',saved={get:()=>{try{return localStorage.getItem(KEY)||''}catch(_){return ''}},set:v=>{try{localStorage.setItem(KEY,v)}catch(_){}},del:()=>{try{localStorage.removeItem(KEY)}catch(_){}}};
  const fromApi=r=>{const tel={};r.teachers.forEach(t=>tel[t.n]=t.c);window.TP_PIN=r.teachers.filter(t=>t.pin).map(t=>t.n);const G=[],m={};
   r.kids.forEach(k=>{const key=k.g+'|'+k.t;if(!m[key]){m[key]={g:k.g,t:k.t,tc:tel[k.t]||'',k:[]};G.push(m[key])}
    const l=[{p:k.p1,c:k.c1}];if(k.p2||k.c2)l.push({p:k.p2,c:k.c2});m[key].k.push({n:k.n,t:k.t,l,a:k.a})});
@@ -516,15 +520,19 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   location.href='sms:01056889195'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(m);edClose()};
  if(API){$('edForm').querySelector('.edSave').textContent='저장하기';$('edForm').querySelector('.edNote').textContent='저장하면 모든 선생님 화면과 구글 시트에 바로 반영돼요.'}
 
- const reset=()=>{DATA=null;PWD='';$('edSheet').hidden=true;$('tpList').hidden=true;$('tpQ').hidden=true;$('tpQ').value='';$('tpList').innerHTML='';$('tpLock').hidden=false;$('tpPw').value='';$('tpErr').textContent=''};
- const op=()=>{reset();$('tpSheet').hidden=false;document.body.style.overflow='hidden';setTimeout(()=>$('tpPw').focus(),50)};
+ const reset=()=>{DATA=null;PWD='';$('edSheet').hidden=true;$('tpList').hidden=true;$('tpQ').hidden=true;$('tpOut').hidden=true;$('tpQ').value='';$('tpList').innerHTML='';$('tpLock').hidden=false;$('tpPw').value='';$('tpErr').textContent=''};
+ const op=()=>{reset();$('tpSheet').hidden=false;document.body.style.overflow='hidden';const sv=saved.get();if(sv)enter(sv,true);else setTimeout(()=>$('tpPw').focus(),50)};
  const cl=()=>{reset();$('tpSheet').hidden=true;document.body.style.overflow='';$('tpBtn').focus()};
  $('tpBtn').onclick=op;$('tpClose').onclick=cl;$('tpSheet').addEventListener('click',e=>{if(e.target===$('tpSheet'))cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tpSheet').hidden)cl()});
- $('tpLock').onsubmit=async e=>{e.preventDefault();$('tpGo').disabled=true;$('tpGo').textContent='여는 중…';$('tpErr').textContent='';
-  try{const pw=$('tpPw').value;DATA=API?await post({pw}):await unlock(pw);PWD=pw;render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value=''}
-  catch(er){$('tpErr').textContent=er&&er.message==='locked'?'잠시 후에 다시 해 주세요':(er&&er.message==='pw'||!API)?'비밀번호가 맞지 않아요':'연결이 안 돼요. 인터넷을 확인해 주세요'}
-  $('tpGo').disabled=false;$('tpGo').textContent='열기'};}
+ const enter=async(pw,auto)=>{$('tpGo').disabled=true;$('tpGo').textContent='여는 중…';$('tpErr').textContent='';
+  try{DATA=API?await post({pw}):await unlock(pw);PWD=pw;render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value='';
+   if(auto||$('tpKeep').checked){saved.set(pw);$('tpOut').hidden=false}else saved.del()}
+  catch(er){const m=er&&er.message;if(m==='pw'||!API)saved.del();
+   $('tpErr').textContent=m==='locked'?'잠시 후에 다시 해 주세요':(m==='pw'||!API)?(auto?'비밀번호가 바뀌었어요. 다시 넣어 주세요':'비밀번호가 맞지 않아요'):'연결이 안 돼요. 인터넷을 확인해 주세요'}
+  $('tpGo').disabled=false;$('tpGo').textContent='열기'};
+ $('tpLock').onsubmit=e=>{e.preventDefault();enter($('tpPw').value,false)};
+ $('tpOut').onclick=()=>{saved.del();reset()};}
 /* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
 {const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
