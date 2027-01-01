@@ -392,14 +392,15 @@ addEventListener('appinstalled',()=>{$('addHome').hidden=true;close()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
-/* ===== 위 카드 슬라이드: 암송 → 일정, 6초마다 넘어감 ===== */
-{const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=0;
+/* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
+{const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
  sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);if(i!==cur){cur=i;dots.forEach((d,j)=>d.classList.toggle('on',j===cur))}},{passive:true});
  dots.forEach((d,i)=>d.onclick=()=>{hold=Date.now();go(i)});
  $('sPrev').onclick=()=>{hold=Date.now();go(cur-1)};$('sNext').onclick=()=>{hold=Date.now();go(cur+1)};
  ['touchstart','pointerdown'].forEach(e=>sl.addEventListener(e,()=>hold=Date.now(),{passive:true}));
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(Date.now()-hold>10000&&document.visibilityState==='visible'&&$('memSheet').hidden)go(cur+1)},6000);
+ /* 늘 자동으로 넘어감: 손으로 넘기면 그때부터 다시 5초 */
+ setInterval(()=>{if(Date.now()-hold>=4900&&$('memSheet').hidden){hold=Date.now();go(cur+1)}},250);
  /* 지난 주일은 흐리게, 이번 주일 표시 */
  const su=skSunday(),key=su.getFullYear()+'-'+('0'+(su.getMonth()+1)).slice(-2)+'-'+('0'+su.getDate()).slice(-2);
  $('sch').querySelectorAll('li').forEach(li=>{if(li.dataset.d<key)li.classList.add('past');else if(li.dataset.d===key)li.classList.add('next')});}
