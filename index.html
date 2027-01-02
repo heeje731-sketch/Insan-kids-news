@@ -217,6 +217,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .instBar #instYes{border:0;border-radius:999px;background:#ec5b4c;color:#fff;font-family:Jua,sans-serif;font-size:16px;padding:9px 16px}
 .instBar .ix{border:0;background:none;color:inherit;font-size:16px;opacity:.5;padding:6px}
 @keyframes instIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.altUrl{margin:12px 0 4px;background:var(--card);border-radius:16px;padding:14px;text-align:center}
+.altUrl p{margin:0 0 8px;line-height:1.55}
+.altUrl code{display:block;font:600 15px system-ui;background:light-dark(#f4efe4,#2b2822);border-radius:10px;padding:10px;white-space:nowrap;user-select:all;-webkit-user-select:all}
+.altUrl button{margin-top:10px;border:0;border-radius:999px;background:#141414;color:#f8d77a;font-family:Jua,sans-serif;font-size:16px;padding:10px 20px}
 .moreHow{margin-top:14px;background:var(--card);border-radius:16px;padding:10px 14px}
 .moreHow>summary{cursor:pointer;font-weight:700;list-style:none}
 .moreHow>summary::before{content:'＋ ';}
@@ -390,6 +394,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
         <li><b>카톡 화면 오른쪽 아래</b>의<br>점 세 개 <span class="k">⋮</span>를 눌러요.<small>안 보이면 화면 위 오른쪽을 확인해 보세요.</small></li>
         <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small><b>크롬</b>이나 <b>삼성 인터넷</b>으로 열어 주세요.</small></li>
       </ol>
+      <div class="altUrl"><p><b>또는</b> 아래 주소를 복사해서<br><b>크롬</b>이나 <b>삼성 인터넷</b> 주소창에 붙여 넣어요.</p><code id="siteUrl">heeje731-sketch.github.io/<br>Insan-kids-news</code><button type="button" id="copyUrl">주소 복사하기</button></div>
       <h3>② 위에 뜨는 안내창에서 설치하기</h3>
       <ol>
         <li>크롬이나 삼성 인터넷으로 열리면<br>화면 <b>맨 위</b>에<br><span class="k">앱으로 설치할까요?</span> 안내가 떠요.<img class="shot" src="install-bar.jpg?v=2" alt="화면 맨 위 아동부 소식 앱 설치 안내창의 설치 버튼에 빨간 표시" width="720" height="126"></li>
@@ -519,6 +524,9 @@ const open=()=>{$('sheet').hidden=false;document.body.style.overflow='hidden';$(
 const close=()=>{$('sheet').hidden=true;document.body.style.overflow='';$('addHome').focus()};
 if(!standalone)$('addHome').hidden=false;
 $('addHome').addEventListener('click',open);
+$('copyUrl').addEventListener('click',async()=>{const u='https://heeje731-sketch.github.io/Insan-kids-news/',b=$('copyUrl');
+ try{await navigator.clipboard.writeText(u)}catch(_){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(__){}t.remove()}
+ b.textContent='복사했어요 ✓';setTimeout(()=>b.textContent='주소 복사하기',2000)});
 $('shClose').addEventListener('click',close);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
