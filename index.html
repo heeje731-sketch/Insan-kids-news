@@ -156,6 +156,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .tpKeep{display:flex;align-items:center;gap:8px;font-size:15px;opacity:.85}.tpKeep input{width:20px;height:20px}
 .tpOut{align-self:flex-end;border:0;background:none;color:inherit;opacity:.6;font:13px system-ui;text-decoration:underline;padding:4px 2px;margin-top:-6px}
 .tpHide{display:none!important}
+.tpNote .tpCls{display:flex;justify-content:space-between;align-items:center}
+.ntNew{border:0;border-radius:999px;background:#141414;color:#f8d77a;font:600 13px system-ui;padding:7px 12px}
+.ntForm{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.ntForm[hidden]{display:none}
+.ntForm textarea{font:16px system-ui;padding:10px;border-radius:10px;border:1.5px solid light-dark(#e6e0d4,#3a362d);background:transparent;color:var(--ink);resize:vertical}
+.ntForm label{font-size:15px;display:flex;align-items:center;gap:6px}.ntForm label input{width:18px;height:18px}
+.ntForm div{display:flex;gap:8px;justify-content:flex-end}
+.ntForm div button{border:0;border-radius:12px;padding:10px 16px;font-family:Jua,sans-serif;font-size:16px;background:light-dark(#eee8dc,#2b2822);color:var(--ink)}
+.ntForm #ntSave{background:#ec5b4c;color:#fff}
+.ntEmpty{opacity:.6;font-size:14px;margin:0 0 8px}
+.ntDel{border:0;background:none;color:inherit;font-size:12px;text-decoration:underline;opacity:.8;margin-left:10px;padding:0}
 .tpNote .nt{background:#fff7d6;color:#141414;border-radius:14px;padding:12px 14px;margin-bottom:8px;line-height:1.55}
 .tpNote .nt.imp{background:#ffe1dc;border:2px solid #ec5b4c}
 .tpNote .nt p{margin:0;font-size:16px}
@@ -562,7 +573,9 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   const card=t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`};const PIN=window.TP_PIN||['신명안','김시호','양현진'],pin=PIN.map(n=>T.find(t=>t.n===n)).filter(Boolean);
   const top=`<details class="tpSec tpTop"><summary><h3 class="tpCls"><span>선생님 연락처</span></h3></summary><div class="tpT">${T.filter(t=>!PIN.includes(t.n)).map(t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`}).join('')}</div></details>`;
   const pinH=pin.length?`<div class="tpT tpPin">${pin.map(card).join('')}</div>`:'';
-  const N=window.TP_NOTICE||[];const nh=N.length?`<section class="tpNote"><h3 class="tpCls"><span>📢 공지사항</span></h3>${N.map(n=>`<div class="nt${n.imp?' imp':''}">${n.imp?'<b class="tag">중요</b>':''}<p>${esc(n.t).replace(/\n/g,'<br>')}</p>${n.d?`<small>${esc(n.d)}</small>`:''}</div>`).join('')}</section>`:'';
+  const N=window.TP_NOTICE||[];const nh=`<section class="tpNote"><h3 class="tpCls"><span>📢 공지사항</span>${API?'<button type="button" class="ntNew" id="ntNew">✏️ 공지 쓰기</button>':''}</h3>
+   <form class="ntForm" id="ntForm" hidden><textarea id="ntText" rows="3" placeholder="선생님들께 알릴 내용을 적어 주세요" required></textarea><label><input type="checkbox" id="ntImp"> 중요 공지</label><div><button type="button" id="ntCancel">취소</button><button type="submit" id="ntSave">올리기</button></div></form>
+   ${N.length?N.map(n=>`<div class="nt${n.imp?' imp':''}">${n.imp?'<b class="tag">중요</b>':''}<p>${esc(n.t).replace(/\n/g,'<br>')}</p><small>${esc(n.d||'')}${API&&n.id?`<button type="button" class="ntDel" data-id="${n.id}" data-t="${esc(n.t)}">삭제</button>`:''}</small></div>`).join(''):'<p class="ntEmpty">아직 공지가 없어요.</p>'}</section>`;
   $('tpList').innerHTML=nh+top.replace('</h3></summary>','</h3>'+pinH+'</summary>')+d.filter(c=>c.g!=='선생님').map(c=>`<section class="tpGrp"><h3 class="tpCls"><span>${esc(c.g)}${c.t?`<small>${esc(c.t)} 선생님</small>`:''}${c.tc?`<em class="tcn">${esc(c.tc)}</em>`:''}</span>${c.tc?`<span class="tcb"><a href="tel:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 전화">📞</a><a href="sms:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 문자">💬</a></span>`:''}</h3>`+c.k.map(k=>{const L=k.l||[{p:k.p,c:k.c}],A=k.a?`<em class="att a-${({'출석':'y','타교회':'o','모름':'u','미출석':'n'})[k.a]||'u'}">${esc(k.a)}</em>`:'';return `<div class="tpRow"><span class="nm">${esc(k.n)}<button class="ed" type="button" data-n="${esc(k.n)}" aria-label="${esc(k.n)} 정보 수정 요청">✏️ 수정</button></span><div class="cts">${L.map(x=>{const t=(x.c||'').replace(/[^0-9+]/g,'');return `<div class="ct"><span class="pr"><span class="pn">${x.p?esc(x.p)+' '+A:A}</span>${x.c?'<br>'+esc(x.c):''}</span>${t?`<a href="tel:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 전화">📞</a><a href="sms:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 문자">💬</a>`:''}</div>`}).join('')}</div></div>`}).join('')+'</section>').join('')};
  const find=()=>{const q=$('tpQ').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),L=$('tpList');
   const hit=el=>{const t=el.textContent.toLowerCase();return t.includes(q)||(qd.length>=3&&t.replace(/\D/g,'').includes(qd))};
@@ -573,6 +586,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
    sec.classList.toggle('tpHide',!any);if(any&&sec.tagName==='DETAILS'&&!sec.open){sec.open=true;sec.dataset.auto=1}})};
  $('tpQ').addEventListener('input',find);
  let DATA=null,cur=null;
+ const busy=async(fn)=>{try{DATA=await fn();render(DATA);find()}catch(_){alert('저장하지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요.')}};
+ $('tpList').addEventListener('click',e=>{
+  if(e.target.id==='ntNew'){$('ntForm').hidden=false;$('ntText').focus();return}
+  if(e.target.id==='ntCancel'){$('ntForm').hidden=true;return}
+  const d=e.target.closest('.ntDel');if(d){if(confirm('이 공지를 지울까요?'))busy(()=>post({pw:PWD,action:'notice_del',id:d.dataset.id,t:d.dataset.t}));return}});
+ $('tpList').addEventListener('submit',e=>{if(e.target.id!=='ntForm')return;e.preventDefault();const t=$('ntText').value.trim();if(!t)return;$('ntSave').disabled=true;$('ntSave').textContent='올리는 중…';busy(()=>post({pw:PWD,action:'notice_add',t,imp:$('ntImp').checked}))});
  $('tpList').addEventListener('click',e=>{const b=e.target.closest('.ed');if(!b||!DATA)return;cur=null;DATA.forEach(c=>c.k.forEach(k=>{if(k.n===b.dataset.n)cur=k}));if(!cur)return;
   const L=(cur.l||[{p:cur.p,c:cur.c}]).slice(0,2);while(L.length<2)L.push({p:'',c:''});$('edTitle').textContent=cur.n+' 수정';
   $('edPeople').innerHTML=L.map((x,i)=>`<div class="ep"><label>부모님<input type="text" name="p${i}" value="${esc(x.p||'')}" placeholder="${i?'(아빠) 이름':'(엄마) 이름'}"></label><label>전화번호<input type="tel" name="c${i}" value="${esc(x.c||'')}" placeholder="010-0000-0000"></label></div>`).join('');
