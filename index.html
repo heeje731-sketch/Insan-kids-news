@@ -546,7 +546,9 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 
 /* ===== Teacher's page: 명단은 구글 시트(아동부 소식지)에 있음, 비밀번호는 Apps Script에서 확인 ===== */
-{const $=i=>document.getElementById(i),TP=null;
+{const $=i=>document.getElementById(i),TP=null,
+ /* 선생님 공지: 비밀번호로 잠가 둔 공지 (Claude가 바꿔 넣음) */
+ NT={"it":600000,"s":"OXZk9EFzgNjC69T+qcvRTQ==","i":"w1ij5ioeqwBWqP+9","d":"+9aQkHT567FWZyv1kKKZ+qH4lKYL6Ecul+zYX7xDa61f3hiUBXOCjbjeolQFI11hi4jHUWwJG3n3GQhBvqzsBUxzf8t7Ip0Etjfqy6KMfVB/rIloYM5JGwGJeLQKukweQ4h5o8idapEXpcqYxgsBY+CHauJis2bizQrms4aFhX5S12ZL9dzQ1+ukiBVdzJ+SCw2i/cPKoNE="};
  const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
  /* 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 암호화된 명단을 씀 */
  const API='https://script.google.com/macros/s/AKfycbw_vfEU_WAiWEEVcuqYAkfGo9jLQhTH6zsPdgPU9EiHlcWqkG9COLAXhMousFIvQURKZw/exec';let PWD='';
@@ -554,12 +556,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  const fromApi=r=>{const tel={};r.teachers.forEach(t=>tel[t.n]=t.c);window.TP_PIN=r.teachers.filter(t=>t.pin).map(t=>t.n);const G=[],m={};
   r.kids.forEach(k=>{const key=k.g+'|'+k.t;if(!m[key]){m[key]={g:k.g,t:k.t,tc:tel[k.t]||'',k:[]};G.push(m[key])}
    const l=[{p:k.p1,c:k.c1}];if(k.p2||k.c2)l.push({p:k.p2,c:k.c2});m[key].k.push({n:k.n,t:k.t,l,a:k.a})});
-  window.TP_NOTICE=r.notices||[];const ct=new Set(G.map(c=>c.t));G.push({g:'선생님',t:'',k:r.teachers.filter(t=>!ct.has(t.n)).map(t=>({n:t.n,p:'',c:t.c}))});return G};
+  const ct=new Set(G.map(c=>c.t));G.push({g:'선생님',t:'',k:r.teachers.filter(t=>!ct.has(t.n)).map(t=>({n:t.n,p:'',c:t.c}))});return G};
  const post=async o=>{const r=await (await fetch(API,{method:'POST',body:JSON.stringify(o)})).json();if(!r.ok)throw new Error(r.err);return fromApi(r.data)};
  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  const unlock=async pw=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
   const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(TP.s),iterations:TP.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(TP.i)},key,b(TP.d))))};
+ const dec=async(B,pw)=>{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(B.s),iterations:B.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(B.i)},key,b(B.d))))};
  const render=d=>{const T=[...d.filter(c=>c.t).map(c=>({n:c.t,g:c.g,c:c.tc||''})),...d.filter(c=>c.g==='선생님').flatMap(c=>c.k.map(k=>({n:k.n,g:'',c:k.c||''})))];
   const card=t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`};const PIN=window.TP_PIN||['신명안','김시호','양현진'],pin=PIN.map(n=>T.find(t=>t.n===n)).filter(Boolean);
   const top=`<details class="tpSec tpTop"><summary><h3 class="tpCls"><span>선생님 연락처</span></h3></summary><div class="tpT">${T.filter(t=>!PIN.includes(t.n)).map(t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`}).join('')}</div></details>`;
@@ -597,7 +602,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  $('tpBtn').onclick=op;$('tpClose').onclick=cl;$('tpSheet').addEventListener('click',e=>{if(e.target===$('tpSheet'))cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tpSheet').hidden)cl()});
  const enter=async(pw,auto)=>{$('tpGo').disabled=true;$('tpGo').textContent='여는 중…';$('tpErr').textContent='';
-  try{DATA=API?await post({pw}):await unlock(pw);PWD=pw;render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value='';
+  try{DATA=API?await post({pw}):await unlock(pw);PWD=pw;try{window.TP_NOTICE=await dec(NT,pw)}catch(_){window.TP_NOTICE=[]}render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value='';
    if(auto||$('tpKeep').checked){saved.set(pw);$('tpOut').hidden=false}else saved.del()}
   catch(er){const m=er&&er.message;if(m==='pw'||!API)saved.del();
    $('tpErr').textContent=m==='locked'?'잠시 후에 다시 해 주세요':(m==='pw'||!API)?(auto?'비밀번호가 바뀌었어요. 다시 넣어 주세요':'비밀번호가 맞지 않아요'):'연결이 안 돼요. 인터넷을 확인해 주세요'}
