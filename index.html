@@ -192,6 +192,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .clsOut .res{background:#fff3c9;color:#141414;border-radius:20px;padding:20px 18px;text-align:center;line-height:1.6}
 .clsOut .res b{font-family:Jua,sans-serif;font-weight:400;font-size:26px;display:block}
 .clsOut .res span{font-size:17px}
+.clsOut .tch{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.clsOut .tch p{flex:0 0 100%;margin:0 0 4px;font-size:17px;font-weight:700}
+.clsOut .tch a,.clsOut .tch button{border:0;border-radius:99px;background:#141414;color:#f8d77a;text-decoration:none;font:600 14px system-ui;padding:8px 13px}
 .clsOut .mates{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.15);display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .clsOut .mates p{flex:0 0 100%;margin:0 0 2px;font-size:13px;opacity:.6}
 .clsOut .mates i{font-style:normal;background:#fff;border-radius:99px;padding:5px 12px;font-size:16px}
@@ -559,6 +562,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 
 /* ===== 우리반 확인하기 (이름 → 반·담임, 연락처 없음) ===== */
 {const $=i=>document.getElementById(i);
+ const TEL={'이예구':'010-3674-6730','권효정':'010-9733-0043','김서경':'010-9471-2646','이정화':'010-3694-4953','박지은':'010-4996-8771','박경화':'010-3438-1379','이정애':'010-8229-1269','이세은':'010-4088-3224'};
  const CLS=[['1학년','이예구',['김시온','조현이','김선화']],['2학년','권효정',['고나은','윤하랑','서민준','최소명']],['2학년','김서경',['이정원','백민규','김동의']],['2학년','이정화',['이솔','이현','박채은','황지예']],['3·4학년','박지은',['김치우','이준원','이시완','박예슬','최라온','김한빛나']],['3·4학년','박경화',['김현아','홍채이','홍주안','이지완','오지혁']],['5학년','이정애',['박유준','정상진','성예준','김시진','오지후']],['5학년','이세은',['김서호','정상희','성예린','라이엘','이라윤']]];
  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
  const op=()=>{$('clsSheet').hidden=false;document.body.style.overflow='hidden';$('clsOut').innerHTML='';$('clsName').value='';setTimeout(()=>$('clsName').focus(),50)};
@@ -566,7 +570,9 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  $('clsBtn').onclick=op;$('clsClose').onclick=cl;$('clsSheet').addEventListener('click',e=>{if(e.target===$('clsSheet'))cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('clsSheet').hidden)cl()});
  $('clsForm').onsubmit=e=>{e.preventDefault();const q=$('clsName').value.replace(/\s|어린이/g,'');const hit=CLS.find(c=>c[2].includes(q));
-  $('clsOut').innerHTML=hit?`<div class="res"><span>${esc(q)} 어린이는</span><b>${esc(hit[0])} ${esc(hit[1])} 선생님 반</b><span>이에요 😊</span><div class="mates"><p>우리반 친구들</p>${hit[2].map(n=>`<i${n===q?' class="me"':''}>${esc(n)}</i>`).join('')}</div></div>`:`<p class="no">"${esc(q)}" 이름을 찾지 못했어요.<br>이름을 다시 확인하거나 선생님께 물어봐 주세요.</p>`};}
+  const sv=$('clsOut');sv.innerHTML=hit?`<div class="res"><span>${esc(q)} 어린이는</span><b>${esc(hit[0])} ${esc(hit[1])} 선생님 반</b><span>이에요 😊</span>${TEL[hit[1]]?`<div class="tch"><p>${esc(hit[1])} 선생님 · ${TEL[hit[1]]}</p><a href="tel:${TEL[hit[1]].replace(/\D/g,'')}">📞 전화</a><a href="sms:${TEL[hit[1]].replace(/\D/g,'')}">💬 문자</a><button type="button" id="vcf">📇 연락처 저장</button></div>`:''}<div class="mates"><p>우리반 친구들</p>${hit[2].map(n=>`<i${n===q?' class="me"':''}>${esc(n)}</i>`).join('')}</div></div>`:`<p class="no">"${esc(q)}" 이름을 찾지 못했어요.<br>이름을 다시 확인하거나 선생님께 물어봐 주세요.</p>`;
+  const vb=$('vcf');if(vb)vb.onclick=()=>{const t=TEL[hit[1]],v=`BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${hit[1]} 선생님 (아동부 ${hit[0]})\r\nN:;${hit[1]} 선생님;;;\r\nORG:일산신광교회 아동부\r\nTEL;TYPE=CELL:${t}\r\nEND:VCARD\r\n`;
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download=hit[1]+' 선생님.vcf';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}};}
 /* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
 {const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
