@@ -207,6 +207,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .clsOut .mates i{font-style:normal;background:#fff;border-radius:99px;padding:5px 12px;font-size:16px}
 .clsOut .mates i.me{background:#141414;color:#f8d77a}
 .clsOut .no{text-align:center;opacity:.75;font-size:15px;line-height:1.6}
+.instBar{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:300;display:flex;align-items:center;gap:10px;background:var(--card);color:var(--ink);border-radius:18px;padding:10px 10px 10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.18);max-width:520px;margin:0 auto;animation:instIn .35s ease-out}
+.instBar[hidden]{display:none}
+.instBar img{border-radius:10px;flex:0 0 auto}
+.instBar p{flex:1;margin:0;line-height:1.3}.instBar p b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:17px}.instBar p span{font-size:14px;opacity:.75}
+.instBar #instYes{border:0;border-radius:999px;background:#ec5b4c;color:#fff;font-family:Jua,sans-serif;font-size:16px;padding:9px 16px}
+.instBar .ix{border:0;background:none;color:inherit;font-size:16px;opacity:.5;padding:6px}
+@keyframes instIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -277,6 +284,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 </style>
 </head>
 <body>
+<div class="instBar" id="instBar" role="dialog" aria-label="앱 설치" hidden><img src="icon-192.png" alt="" width="40" height="40"><p><b>아동부 소식</b><span>앱으로 설치할까요?</span></p><button id="instYes">설치</button><button class="ix" id="instNo" aria-label="닫기">✕</button></div>
 <main>
 
 <header class="top">
@@ -501,9 +509,12 @@ $('shClose').addEventListener('click',close);
 $('sheet').addEventListener('click',e=>{if(e.target===$('sheet'))close()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)close()});
 let dp=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!kakao)$('instBtn').hidden=false});
+const disKey='sk-inst-dis',recent=()=>{try{return Date.now()-Number(localStorage.getItem(disKey)||0)<7*864e5}catch(_){return false}};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(!kakao)$('instBtn').hidden=false;if(!kakao&&!standalone&&!recent())setTimeout(()=>{if(dp)$('instBar').hidden=false},1200)});
+$('instYes').addEventListener('click',async()=>{$('instBar').hidden=true;if(!dp)return;dp.prompt();const r=await dp.userChoice;if(r&&r.outcome!=='accepted'){try{localStorage.setItem(disKey,Date.now())}catch(_){}}dp=null;$('instBtn').hidden=true});
+$('instNo').addEventListener('click',()=>{$('instBar').hidden=true;try{localStorage.setItem(disKey,Date.now())}catch(_){}});
 $('instBtn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;$('instBtn').hidden=true});
-addEventListener('appinstalled',()=>{$('addHome').hidden=true;close()});
+addEventListener('appinstalled',()=>{$('addHome').hidden=true;$('instBar').hidden=true;close()});
 
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
