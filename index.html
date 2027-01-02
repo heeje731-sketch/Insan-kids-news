@@ -237,6 +237,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .moreHow>summary{cursor:pointer;font-weight:700;list-style:none}
 .moreHow>summary::before{content:'＋ ';}
 .moreHow[open]>summary::before{content:'－ '}
+.tpNote>.tpCls{display:flex;justify-content:space-between;align-items:center}
+.gsMini{border:0;border-radius:999px;background:#dfe9fb;color:#24406f;font:600 14px system-ui;padding:8px 13px}
+.tpList.sel .gsMini{display:none}
 .gsBtn{border:0;border-radius:14px;background:#dfe9fb;color:#24406f;font-family:Jua,sans-serif;font-size:17px;padding:11px;margin:2px 0 4px;width:100%}
 .gsBtn[hidden],.gsBar[hidden]{display:none}
 .gsBar{display:flex;align-items:center;gap:6px;background:#141414;color:#fff;border-radius:16px;padding:8px 8px 8px 14px;margin-top:8px}
@@ -592,7 +595,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   const card=t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt" data-tel="${x}" data-who="${esc(t.n)} 선생님"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`};const PIN=window.TP_PIN||['신명안','김시호','양현진'],pin=PIN.map(n=>T.find(t=>t.n===n)).filter(Boolean);
   const top=`<details class="tpSec tpTop"><summary><h3 class="tpCls"><span>선생님 연락처</span></h3></summary><div class="tpT">${T.filter(t=>!PIN.includes(t.n)).map(t=>{const x=t.c.replace(/\D/g,'');return `<a class="tt" data-tel="${x}" data-who="${esc(t.n)} 선생님"${x?` href="tel:${x}"`:''}><b>${esc(t.n)}</b><span>${t.c?esc(t.c):'번호 없음'}</span></a>`}).join('')}</div></details>`;
   const pinH=pin.length?`<div class="tpT tpPin">${pin.map(card).join('')}</div>`:'';
-  const N=window.TP_NOTICE||[];const nh=`<section class="tpNote"><h3 class="tpCls"><span>📢 공지사항</span></h3>
+  const N=window.TP_NOTICE||[];const nh=`<section class="tpNote"><h3 class="tpCls"><span>📢 공지사항</span><button type="button" class="gsMini" id="gsMini">💬 단체 문자</button></h3>
    ${N.length?N.map(n=>`<div class="nt${n.imp?' imp':''}">${n.imp?'<b class="tag">중요</b>':''}<p>${esc(n.t).replace(/\n/g,'<br>')}</p><small>${esc(n.d||'')}</small></div>`).join(''):'<p class="ntEmpty">아직 공지가 없어요.</p>'}</section>`;
   $('tpList').innerHTML=nh+top.replace('</h3></summary>','</h3>'+pinH+'</summary>')+d.filter(c=>c.g!=='선생님').map(c=>`<section class="tpGrp"><h3 class="tpCls"><span>${esc(c.g)}${c.t?`<small>${esc(c.t)} 선생님</small>`:''}${c.tc?`<em class="tcn">${esc(c.tc)}</em>`:''}</span>${c.tc?`<span class="tcb"><a href="tel:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 전화">📞</a><a href="sms:${c.tc.replace(/\D/g,'')}" aria-label="${esc(c.t)} 선생님께 문자">💬</a></span>`:''}</h3>`+c.k.map(k=>{const L=k.l||[{p:k.p,c:k.c}],A=k.a?`<em class="att a-${({'출석':'y','타교회':'o','모름':'u','미출석':'n'})[k.a]||'u'}">${esc(k.a)}</em>`:'';return `<div class="tpRow"><span class="nm">${esc(k.n)}<button class="ed" type="button" data-n="${esc(k.n)}" aria-label="${esc(k.n)} 정보 수정 요청">✏️ 수정</button></span><div class="cts">${L.map(x=>{const t=(x.c||'').replace(/[^0-9+]/g,'');return `<div class="ct" data-tel="${t}" data-who="${esc(k.n)}"><span class="pr"><span class="pn">${x.p?esc(x.p)+' '+A:A}</span>${x.c?'<br>'+esc(x.c):''}</span>${t?`<a href="tel:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 전화">📞</a><a href="sms:${t}" aria-label="${esc(k.n)} ${esc(x.p)} 문자">💬</a>`:''}</div>`}).join('')}</div></div>`}).join('')+'</section>').join('')};
  const find=()=>{const q=$('tpQ').value.trim().toLowerCase(),qd=q.replace(/\D/g,''),L=$('tpList');
@@ -622,8 +625,9 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  /* ===== 단체 문자 ===== */
  const L=()=>$('tpList'),picked=()=>[...L().querySelectorAll('.ct.on,.tt.on')],nums=()=>[...new Set(picked().map(x=>x.dataset.tel).filter(Boolean))];
  const upd=()=>{$('gsCnt').textContent=nums().length+'명 선택'};
- const gsOn=on=>{L().classList.toggle('sel',on);$('gsBar').hidden=!on;$('gsBtn').hidden=on;if(on){const t=L().querySelector('.tpSec');if(t)t.open=true}else L().querySelectorAll('.on').forEach(x=>x.classList.remove('on'));upd()};
+ const gsOn=on=>{L().classList.toggle('sel',on);$('gsBar').hidden=!on;if(on){const t=L().querySelector('.tpSec');if(t)t.open=true}else L().querySelectorAll('.on').forEach(x=>x.classList.remove('on'));upd()};
  $('gsBtn').onclick=()=>gsOn(true);$('gsX').onclick=()=>gsOn(false);
+ L().addEventListener('click',e=>{if(e.target.closest('#gsMini')){gsOn(true);return}},false);
  L().addEventListener('click',e=>{if(!L().classList.contains('sel'))return;
   const h=e.target.closest('.tpGrp>h3');if(h){e.preventDefault();const it=[...h.parentNode.querySelectorAll('.ct:not([data-tel=""])')];const all=it.every(x=>x.classList.contains('on'));it.forEach(x=>x.classList.toggle('on',!all));upd();return}
   const c=e.target.closest('.ct,.tt');if(c&&c.dataset.tel){e.preventDefault();e.stopPropagation();c.classList.toggle('on');upd()}},true);
@@ -637,7 +641,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  $('tpBtn').onclick=op;$('tpClose').onclick=cl;$('tpSheet').addEventListener('click',e=>{if(e.target===$('tpSheet'))cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tpSheet').hidden)cl()});
  const enter=async(pw,auto)=>{$('tpGo').disabled=true;$('tpGo').textContent='여는 중…';$('tpErr').textContent='';
-  try{DATA=API?await post({pw}):await unlock(pw);PWD=pw;try{window.TP_NOTICE=await dec(NT,pw)}catch(_){window.TP_NOTICE=[]}render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('gsBtn').hidden=false;$('tpPw').value='';
+  try{DATA=API?await post({pw}):await unlock(pw);PWD=pw;try{window.TP_NOTICE=await dec(NT,pw)}catch(_){window.TP_NOTICE=[]}render(DATA);$('tpLock').hidden=true;$('tpList').hidden=false;$('tpQ').hidden=false;$('tpPw').value='';
    if(auto||$('tpKeep').checked){saved.set(pw);$('tpOut').hidden=false}else saved.del()}
   catch(er){const m=er&&er.message;if(m==='pw'||!API)saved.del();
    $('tpErr').textContent=m==='locked'?'잠시 후에 다시 해 주세요':(m==='pw'||!API)?(auto?'비밀번호가 바뀌었어요. 다시 넣어 주세요':'비밀번호가 맞지 않아요'):'연결이 안 돼요. 인터넷을 확인해 주세요'}
