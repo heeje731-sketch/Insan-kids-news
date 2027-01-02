@@ -61,6 +61,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .roles{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
 .roles span{color:var(--sub);font-size:15px;white-space:nowrap}
 .roles b{font-size:20px;color:var(--red);white-space:nowrap}
+/* 부모 공지 가운데 정렬 */
+.n{grid-template-columns:1fr;justify-items:center;text-align:center}
+.roles{grid-template-columns:auto auto;justify-content:center}
+.roles span{text-align:right}.roles b{text-align:left}
 
 .songs{display:grid;gap:8px;margin-top:10px}
 .songs p{margin:0;color:var(--sub);font-size:15px}
