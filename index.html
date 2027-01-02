@@ -192,6 +192,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .clsOut .res{background:#fff3c9;color:#141414;border-radius:20px;padding:20px 18px;text-align:center;line-height:1.6}
 .clsOut .res b{font-family:Jua,sans-serif;font-weight:400;font-size:26px;display:block}
 .clsOut .res span{font-size:17px}
+.clsOut .mates{margin-top:14px;padding-top:12px;border-top:1px dashed rgba(0,0,0,.15);display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.clsOut .mates p{flex:0 0 100%;margin:0 0 2px;font-size:13px;opacity:.6}
+.clsOut .mates i{font-style:normal;background:#fff;border-radius:99px;padding:5px 12px;font-size:16px}
+.clsOut .mates i.me{background:#141414;color:#f8d77a}
 .clsOut .no{text-align:center;opacity:.75;font-size:15px;line-height:1.6}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
@@ -562,7 +566,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
  $('clsBtn').onclick=op;$('clsClose').onclick=cl;$('clsSheet').addEventListener('click',e=>{if(e.target===$('clsSheet'))cl()});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('clsSheet').hidden)cl()});
  $('clsForm').onsubmit=e=>{e.preventDefault();const q=$('clsName').value.replace(/\s|어린이/g,'');const hit=CLS.find(c=>c[2].includes(q));
-  $('clsOut').innerHTML=hit?`<div class="res"><span>${esc(q)} 어린이는</span><b>${esc(hit[0])} ${esc(hit[1])} 선생님 반</b><span>이에요 😊</span></div>`:`<p class="no">"${esc(q)}" 이름을 찾지 못했어요.<br>이름을 다시 확인하거나 선생님께 물어봐 주세요.</p>`};}
+  $('clsOut').innerHTML=hit?`<div class="res"><span>${esc(q)} 어린이는</span><b>${esc(hit[0])} ${esc(hit[1])} 선생님 반</b><span>이에요 😊</span><div class="mates"><p>우리반 친구들</p>${hit[2].map(n=>`<i${n===q?' class="me"':''}>${esc(n)}</i>`).join('')}</div></div>`:`<p class="no">"${esc(q)}" 이름을 찾지 못했어요.<br>이름을 다시 확인하거나 선생님께 물어봐 주세요.</p>`};}
 /* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
 {const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
