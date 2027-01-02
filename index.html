@@ -553,7 +553,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 /* ===== Teacher's page: 명단은 구글 시트(아동부 소식지)에 있음, 비밀번호는 Apps Script에서 확인 ===== */
 {const $=i=>document.getElementById(i),TP=null,
  /* 선생님 공지: 비밀번호로 잠가 둔 공지 (Claude가 바꿔 넣음) */
- NT={"it":600000,"s":"GyoRVTzHcb3qH2SEv8XqEQ==","i":"qqOiDHuKVhVBGXft","d":"DtszEYTv5Ovbb+sJXsgF+6aFVafFnEOkIoqsFYfbGBOi9y/ZFepLmgovWhDWTdIxYCgief15IbtDgI9hObbZWBmYXtYjGNzuCrj1VIegY906yD+qeRrxSRA+G0QoRcnwSIEmhobnjVHGNQGIjfKyJhlaicanvyDCY9LAb3eu3cHKtYQmlxErm6DJ+TXMXMUo/4t9otJOWK5RT3ddmNh/hKYnNBGuOyXBe93PO3ES4uOjTapGsZTzqXg41+N6qbvjg2V3wOjTp0rf8EBuJiPS91h1/94MrOHPooLxS8+8KGeiEd5G+j0J1aNQLGcjRJSOYx8wMt8JfWDg+rrywHFjLWVdKNGZFamDfjbf0BR/0FdQG5piDmViyJvms74MB5FT95NUHMwMNXmSQBQ="};
+ NT={"it":600000,"s":"osDYStB7oEco5bDSck7u8Q==","i":"YjhcSegj7kHN4mGq","d":"fptpwMYLoEALqiwlLaspemLX9+bX3dyzsejkcG+YEkRSGO8NHpMI90Ophe+hRPdGTrO1hc3yCWh7z1KLeWfD2gq7758bsuTySFwskfvRW+zpEFb+evqzj2+/spU6+pyflyOGRdzg59wWWQPRKyXW2KQGedE7ErIC/slH0azFtPTFN5VXg+fyGEKKAGn84x5KDH+UIVRt2DubPmmPpz0H+nc4AmJbIqWfyQhaR+/9Pm6VHHbaHLK8VgposOaAl90VPVY2OzoDOgwjLdtG5yQ5hmTX60wVxuAD+DTipv8pNVBOc0k1xLIHvTcqJErAmC018xCHtwpvT1aniSZaVG6aVHkKqJ20hE0QTRCQOuNFAtvfxcsIqaGd9lkErYZLuWxOMmEsTRCY7YFzmNQ="};
  const b=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
  /* 구글 시트 연결 주소 (Apps Script 웹 앱 URL). 비어 있으면 암호화된 명단을 씀 */
  const API='https://script.google.com/macros/s/AKfycbw_vfEU_WAiWEEVcuqYAkfGo9jLQhTH6zsPdgPU9EiHlcWqkG9COLAXhMousFIvQURKZw/exec';let PWD='';
