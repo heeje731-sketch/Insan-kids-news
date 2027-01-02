@@ -217,6 +217,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .instBar #instYes{border:0;border-radius:999px;background:#ec5b4c;color:#fff;font-family:Jua,sans-serif;font-size:16px;padding:9px 16px}
 .instBar .ix{border:0;background:none;color:inherit;font-size:16px;opacity:.5;padding:6px}
 @keyframes instIn{from{transform:translateY(-120%);opacity:0}to{transform:none;opacity:1}}
+.moreHow{margin-top:14px;background:var(--card);border-radius:16px;padding:10px 14px}
+.moreHow>summary{cursor:pointer;font-weight:700;list-style:none}
+.moreHow>summary::before{content:'＋ ';}
+.moreHow[open]>summary::before{content:'－ '}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -384,9 +388,15 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
       <h3>① 카카오톡에서 다른 브라우저로 열기</h3>
       <ol>
         <li><b>카톡 화면 오른쪽 아래</b>의<br>점 세 개 <span class="k">⋮</span>를 눌러요.<small>안 보이면 화면 위 오른쪽을 확인해 보세요.</small></li>
-        <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small>크롬, 삼성 인터넷, 웨일 중 하나로 열려요.</small></li>
+        <li><span class="k">다른 브라우저로 열기</span>를 눌러요.<small><b>크롬</b>이나 <b>삼성 인터넷</b>으로 열어 주세요.</small></li>
       </ol>
-      <h3>② 열린 브라우저를 눌러 보세요</h3>
+      <h3>② 위에 뜨는 안내창에서 설치하기</h3>
+      <ol>
+        <li>크롬이나 삼성 인터넷으로 열리면<br>화면 <b>맨 위</b>에<br><span class="k">앱으로 설치할까요?</span> 안내가 떠요.<img class="shot" src="install-bar.jpg?v=2" alt="화면 맨 위 아동부 소식 앱 설치 안내창의 설치 버튼에 빨간 표시" width="720" height="126"></li>
+        <li>빨간 <span class="k">설치</span>를 누르고,<br>이어서 나오는 창에서<br>한 번 더 <span class="k">설치</span>를 눌러요.</li>
+        <li>휴대폰 홈 화면에<br><b>"아동부 소식" 아이콘</b>이<br>생겼는지 확인해요.</li>
+      </ol>
+      <details class="moreHow"><summary>안내창이 안 뜨면</summary>
       <div class="btabs" role="tablist" aria-label="브라우저 고르기">
         <button role="tab" data-b="chrome" aria-selected="true">크롬</button>
         <button role="tab" data-b="samsung" aria-selected="false">삼성 인터넷</button>
@@ -410,6 +420,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
         <li><span class="k">추가</span>를 눌러요.</li>
         <li>휴대폰 홈 화면에<br><b>"아동부 소식" 아이콘</b>이<br>생겼는지 확인해요.</li>
       </ol>
+      </details>
     </div>
 
     <div class="pane" id="pIos" hidden>
