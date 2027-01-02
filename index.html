@@ -183,6 +183,16 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 .edAtt input{width:20px;height:20px}
 .edSave{border:0;border-radius:16px;min-height:52px;background:#141414;color:#f8d77a;font-family:Jua,sans-serif;font-size:19px}
 .edNote{margin:0;text-align:center;font-size:13px;opacity:.6}
+.clsBtn{display:block;width:100%;margin:14px 0 0;border:0;border-radius:22px;background:#dfe9fb;color:#24406f;font-family:Jua,sans-serif;font-size:20px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.clsForm{display:flex;flex-direction:column;gap:10px;padding:14px 2px 6px}
+.clsForm label{font-size:15px;opacity:.75}
+.clsForm input{font-size:20px;text-align:center;padding:13px;border-radius:16px;border:2px solid light-dark(#e6e0d4,#3a362d);background:var(--card);color:var(--ink)}
+.clsForm button{border:0;border-radius:16px;min-height:52px;background:#141414;color:#f8d77a;font-family:Jua,sans-serif;font-size:19px}
+.clsOut{min-height:20px;padding:8px 0 4px}
+.clsOut .res{background:#fff3c9;color:#141414;border-radius:20px;padding:20px 18px;text-align:center;line-height:1.6}
+.clsOut .res b{font-family:Jua,sans-serif;font-weight:400;font-size:26px;display:block}
+.clsOut .res span{font-size:17px}
+.clsOut .no{text-align:center;opacity:.75;font-size:15px;line-height:1.6}
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50}
 .sheet[hidden]{display:none}
 .sheet .box{background:var(--bg);width:min(560px,100%);max-height:92vh;overflow-y:auto;border-radius:28px 28px 0 0;padding:20px 18px max(24px,env(safe-area-inset-bottom))}
@@ -288,9 +298,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #1f6feb;outline-offset:2p
 <div class="n"><span class="no">2</span><div><p><span class="hl">내일 성경본문</span></p><p class="verse-l">“말씀을 통해 하나님을 바르게<br>섬기는 자로 준비하게 되고,<br>모든 좋은 일을 할 수 있는<br>사람으로 자라게 됩니다.”</p><p style="color:var(--sub);font-size:.88em">디모데후서 3장 17절 말씀 아멘</p></div></div>
 <div class="n"><span class="no">3</span><div><p><span class="hl">2027 아동부 표어</span></p><p class="motto">더 많이 모이자!<br>더 신나게 예배하자!</p></div></div>
 
+<button class="clsBtn" id="clsBtn">🏫 우리반 확인하기</button>
 <button class="tpBtn" id="tpBtn">🔒 Teacher's page</button>
 </main>
 
+<div class="sheet csheet" id="clsSheet" role="dialog" aria-modal="true" aria-labelledby="clsTitle" hidden>
+  <div class="box">
+    <div class="shHead"><h2 id="clsTitle">우리반 확인하기</h2><button class="x" id="clsClose" aria-label="닫기">✕</button></div>
+    <form class="clsForm" id="clsForm"><label for="clsName">아이 이름</label><input id="clsName" type="text" autocomplete="off" placeholder="예: 김시온" required><button type="submit">확인</button></form>
+    <div class="clsOut" id="clsOut" role="status"></div>
+  </div>
+</div>
 <div class="sheet esheet" id="edSheet" role="dialog" aria-modal="true" aria-labelledby="edTitle" hidden>
   <div class="box">
     <div class="shHead"><h2 id="edTitle">수정</h2><button class="x" id="edClose" aria-label="닫기">✕</button></div>
@@ -534,6 +552,17 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   $('tpGo').disabled=false;$('tpGo').textContent='열기'};
  $('tpLock').onsubmit=e=>{e.preventDefault();enter($('tpPw').value,false)};
  $('tpOut').onclick=()=>{saved.del();reset()};}
+
+/* ===== 우리반 확인하기 (이름 → 반·담임, 연락처 없음) ===== */
+{const $=i=>document.getElementById(i);
+ const CLS=[['1학년','이예구',['김시온','조현이','김선화']],['2학년','권효정',['고나은','윤하랑','서민준','최소명']],['2학년','김서경',['이정원','백민규','김동의']],['2학년','이정화',['이솔','이현','박채은','황지예']],['3·4학년','박지은',['김치우','이준원','이시완','박예슬','최라온','김한빛나']],['3·4학년','박경화',['김현아','홍채이','홍주안','이지완','오지혁']],['5학년','이정애',['박유준','정상진','성예준','김시진','오지후']],['5학년','이세은',['김서호','정상희','성예린','라이엘','이라윤']]];
+ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+ const op=()=>{$('clsSheet').hidden=false;document.body.style.overflow='hidden';$('clsOut').innerHTML='';$('clsName').value='';setTimeout(()=>$('clsName').focus(),50)};
+ const cl=()=>{$('clsSheet').hidden=true;document.body.style.overflow='';$('clsBtn').focus()};
+ $('clsBtn').onclick=op;$('clsClose').onclick=cl;$('clsSheet').addEventListener('click',e=>{if(e.target===$('clsSheet'))cl()});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('clsSheet').hidden)cl()});
+ $('clsForm').onsubmit=e=>{e.preventDefault();const q=$('clsName').value.replace(/\s|어린이/g,'');const hit=CLS.find(c=>c[2].includes(q));
+  $('clsOut').innerHTML=hit?`<div class="res"><span>${esc(q)} 어린이는</span><b>${esc(hit[0])} ${esc(hit[1])} 선생님 반</b><span>이에요 😊</span></div>`:`<p class="no">"${esc(q)}" 이름을 찾지 못했어요.<br>이름을 다시 확인하거나 선생님께 물어봐 주세요.</p>`};}
 /* ===== 위 카드 슬라이드: 암송 → 일정, 5초마다 넘어감 ===== */
 {const $=i=>document.getElementById(i),sl=$('slides'),dots=[...$('sdots').children],n=sl.children.length;let cur=0,hold=Date.now();
  const go=i=>{cur=(i+n)%n;sl.scrollTo({left:cur*sl.clientWidth,behavior:'smooth'});dots.forEach((d,j)=>d.classList.toggle('on',j===cur))};
